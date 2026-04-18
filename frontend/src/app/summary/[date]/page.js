@@ -27,42 +27,51 @@ export default function SummaryPage() {
   }, [date]);
 
   return (
-    <div className="min-h-full px-4 py-6 md:px-8 md:py-8 max-w-5xl mx-auto w-full">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-1 mb-4 text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
-      >
-        ← Wróć do dashboardu
-      </Link>
+    <div className="min-h-full px-4 py-6 md:px-8 md:py-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-emerald-800"
+        >
+          ← Wróć do dashboardu
+        </Link>
 
-      <header className="mb-6">
-        <p className="text-xs uppercase tracking-wide text-zinc-500">Podsumowanie</p>
-        <h1 className="text-2xl md:text-3xl font-bold text-zinc-50">{date}</h1>
-      </header>
+        <header className="rounded-[1.75rem] border border-emerald-100 bg-white/85 p-6 shadow-[0_12px_40px_rgba(22,101,52,0.08)] backdrop-blur">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">
+            Moodlyse report
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold text-slate-900">{date}</h1>
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            Szczegółowe podsumowanie dziennego wyniku oraz surowych sygnałów wejściowych.
+          </p>
+        </header>
 
-      {loading && (
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-500">
-          Loading...
-        </div>
-      )}
+        {loading && (
+          <div className="rounded-[1.75rem] border border-emerald-100 bg-white/85 p-8 text-center text-slate-500 shadow-[0_12px_40px_rgba(22,101,52,0.08)]">
+            Loading...
+          </div>
+        )}
 
-      {!loading && errorMsg && (
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center">
-          <p className="text-sm text-red-400 mb-3">{errorMsg}</p>
-          <Link
-            href="/"
-            className="inline-block rounded-lg bg-zinc-800 px-4 py-2 text-sm text-zinc-200 hover:bg-zinc-700 transition-colors"
-          >
-            Wróć do dashboardu
-          </Link>
-        </div>
-      )}
+        {!loading && errorMsg && (
+          <div className="rounded-[1.75rem] border border-rose-200 bg-white/85 p-8 text-center shadow-[0_12px_40px_rgba(22,101,52,0.08)]">
+            <p className="mb-4 text-sm text-rose-700">{errorMsg}</p>
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-500"
+            >
+              Wróć do dashboardu
+            </Link>
+          </div>
+        )}
 
-      {!loading && record && (
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5">
-          <RecordDetails record={record} />
-        </div>
-      )}
+        {!loading && record && (
+          <div className="rounded-[1.75rem] border border-emerald-100 bg-white/85 p-5 shadow-[0_12px_40px_rgba(22,101,52,0.08)] backdrop-blur">
+            <RecordDetails record={record} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
+
+// Made with Bob

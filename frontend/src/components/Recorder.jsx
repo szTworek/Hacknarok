@@ -113,23 +113,28 @@ export default function Recorder({ onJobStarted }) {
   const canStop = elapsed >= MIN_SECONDS;
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-zinc-100">Nagranie (2:00)</h2>
-        {recording && (
-          <span className="font-mono text-2xl text-red-400 tabular-nums">
-            {mm}:{ss}
-          </span>
-        )}
+    <div className="flex flex-col gap-4 rounded-[1.75rem] border border-emerald-100 bg-white/85 p-5 shadow-[0_12px_40px_rgba(22,101,52,0.08)] backdrop-blur">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">
+            Recording
+          </p>
+          <h2 className="mt-2 text-xl font-semibold text-slate-900">Nagranie wideo (2:00)</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Zadbaj o spokojne otoczenie, dobre oświetlenie i stabilne ustawienie kamery.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3">
+          <p className="text-xs uppercase tracking-[0.2em] text-emerald-700">Pozostały czas</p>
+          <p className="mt-2 font-mono text-3xl text-emerald-900">
+            {recording ? `${mm}:${ss}` : "02:00"}
+          </p>
+        </div>
       </div>
 
-      <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+      <div className="aspect-video w-full overflow-hidden rounded-[1.5rem] border border-emerald-100 bg-slate-950">
         {previewUrl ? (
-          <video
-            src={previewUrl}
-            controls
-            className="h-full w-full object-cover"
-          />
+          <video src={previewUrl} controls className="h-full w-full object-cover" />
         ) : (
           <video
             ref={liveVideoRef}
@@ -142,23 +147,25 @@ export default function Recorder({ onJobStarted }) {
       </div>
 
       {permissionError && (
-        <p className="text-sm text-red-400">{permissionError}</p>
+        <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          {permissionError}
+        </p>
       )}
 
       <div className="flex flex-wrap gap-2">
         {!recording && !blob && (
           <button
             onClick={startRecording}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 transition-colors"
+            className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-500"
           >
-            Start Recording
+            Start recording
           </button>
         )}
         {recording && (
           <button
             onClick={stopRecording}
             disabled={!canStop}
-            className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Stop {!canStop && `(wait ${MIN_SECONDS - elapsed}s)`}
           </button>
@@ -168,7 +175,7 @@ export default function Recorder({ onJobStarted }) {
             <button
               onClick={handleAnalyze}
               disabled={uploading}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500 transition-colors disabled:opacity-40"
+              className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-500 disabled:opacity-40"
             >
               {uploading ? "Uploading..." : "Analyze"}
             </button>
@@ -179,7 +186,7 @@ export default function Recorder({ onJobStarted }) {
                 setPreviewUrl(null);
                 setElapsed(0);
               }}
-              className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-600 transition-colors"
+              className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-100"
             >
               Discard
             </button>
@@ -189,3 +196,5 @@ export default function Recorder({ onJobStarted }) {
     </div>
   );
 }
+
+// Made with Bob
