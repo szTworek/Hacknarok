@@ -52,3 +52,5 @@ class DailyQuestionSet(BaseModel):
     date: str = Field(..., description="ISO date YYYY-MM-DD")
     questions: list[str]  # zawsze 3
     answer_summary: Optional[str] = None  # opisowe streszczenie calego dnia
+    answer_negative_sentiment: Optional[float] = None  # N in [0,1]
+    answer_cognitive_complexity: Optional[float] = None  # C in [0,1]

@@ -61,7 +61,7 @@ def _extract_json_object(text: str) -> Optional[dict]:
 
 def _format_history(history: list[dict]) -> str:
     """history: list of dicts with keys date, daily_score, fatigue, stress, cognitive_load, apathy,
-    questions (optional), answer_summary (optional)."""
+    questions (optional), answer_summary (optional), and optional N/C scores."""
     if not history:
         return "(no historical data)"
     lines = []
@@ -73,12 +73,16 @@ def _format_history(history: list[dict]) -> str:
         )
         questions = day.get("questions") or []
         summary = day.get("answer_summary")
+        negative = day.get("answer_negative_sentiment")
+        complexity = day.get("answer_cognitive_complexity")
         if questions:
             line += "\n  questions that day:"
             for q in questions:
                 line += f"\n    * {q}"
         if summary:
             line += f"\n  day summary: {summary}"
+        if negative is not None or complexity is not None:
+            line += f"\n  transcript metrics: N={negative}, C={complexity}"
         lines.append(line)
     return "\n".join(lines)
 
