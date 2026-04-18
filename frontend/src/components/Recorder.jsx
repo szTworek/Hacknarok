@@ -113,17 +113,19 @@ export default function Recorder({ onJobStarted }) {
   const canStop = elapsed >= MIN_SECONDS;
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-col gap-3">
+    <div className="card p-5 flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-zinc-100">Nagranie (2:00)</h2>
+        <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)]">
+          Nagranie (2:00)
+        </h2>
         {recording && (
-          <span className="font-mono text-2xl text-red-400 tabular-nums">
+          <span className="font-mono text-2xl text-[#c06450] tabular-nums">
             {mm}:{ss}
           </span>
         )}
       </div>
 
-      <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+      <div className="aspect-video w-full overflow-hidden rounded-2xl bg-[#1f1d1a]">
         {previewUrl ? (
           <video
             src={previewUrl}
@@ -142,14 +144,14 @@ export default function Recorder({ onJobStarted }) {
       </div>
 
       {permissionError && (
-        <p className="text-sm text-red-400">{permissionError}</p>
+        <p className="text-sm text-[#c06450]">{permissionError}</p>
       )}
 
       <div className="flex flex-wrap gap-2">
         {!recording && !blob && (
           <button
             onClick={startRecording}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 transition-colors"
+            className="rounded-full bg-[var(--accent-yellow)] px-5 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--accent-yellow-hover)] transition-colors shadow-sm"
           >
             Start Recording
           </button>
@@ -158,7 +160,7 @@ export default function Recorder({ onJobStarted }) {
           <button
             onClick={stopRecording}
             disabled={!canStop}
-            className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="rounded-full bg-[#e8907d] px-5 py-2 text-sm font-semibold text-white hover:bg-[#d17a66] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Stop {!canStop && `(wait ${MIN_SECONDS - elapsed}s)`}
           </button>
@@ -168,7 +170,7 @@ export default function Recorder({ onJobStarted }) {
             <button
               onClick={handleAnalyze}
               disabled={uploading}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500 transition-colors disabled:opacity-40"
+              className="rounded-full bg-[var(--accent-blue)] px-5 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[#91b4cf] transition-colors disabled:opacity-40"
             >
               {uploading ? "Uploading..." : "Analyze"}
             </button>
@@ -179,7 +181,7 @@ export default function Recorder({ onJobStarted }) {
                 setPreviewUrl(null);
                 setElapsed(0);
               }}
-              className="rounded-lg bg-zinc-700 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-600 transition-colors"
+              className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-5 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--border)] transition-colors"
             >
               Discard
             </button>

@@ -5,15 +5,17 @@ import { RecordDetails } from "./scoreDisplay";
 
 export default function TodaySummary({ record }) {
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
-      <div className="flex items-start justify-between mb-4">
+    <div className="card p-6">
+      <div className="flex items-start justify-between mb-5">
         <div>
-          <p className="text-xs uppercase tracking-wide text-zinc-500">Dzisiaj</p>
-          <h2 className="text-lg font-semibold text-zinc-100">{record.date}</h2>
+          <p className="text-xs uppercase tracking-wide text-[var(--subtle)]">Dzisiaj</p>
+          <h2 className="font-serif-display text-2xl font-semibold text-[var(--foreground)] mt-1">
+            {record.date}
+          </h2>
         </div>
         <Link
           href={`/summary/${record.date}`}
-          className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-700 transition-colors"
+          className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--accent-yellow)] hover:border-[var(--accent-yellow)] transition-colors"
         >
           Pełna strona →
         </Link>

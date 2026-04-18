@@ -47,3 +47,21 @@ export async function getDay(date) {
   if (res.status === 404) return null;
   return json(res);
 }
+
+/**
+ * @returns {Promise<import("../lib/types.js").DailyQuestionSet>}
+ */
+export async function getTodayQuestions() {
+  const res = await fetch(`${API}/api/questions/today`);
+  return json(res);
+}
+
+/**
+ * @param {string} date YYYY-MM-DD
+ * @returns {Promise<import("../lib/types.js").DailyQuestionSet | null>}
+ */
+export async function getQuestionsByDate(date) {
+  const res = await fetch(`${API}/api/questions/${date}`);
+  if (res.status === 404) return null;
+  return json(res);
+}

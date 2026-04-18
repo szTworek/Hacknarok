@@ -6,6 +6,7 @@ import Heatmap from "../components/Heatmap";
 import TrendChart from "../components/TrendChart";
 import TodaySummary from "../components/TodaySummary";
 import TodayAnalysisCta from "../components/TodayAnalysisCta";
+import DailyQuestions from "../components/DailyQuestions";
 import { getTimeline } from "./api-client";
 
 function todayIso() {
@@ -50,24 +51,24 @@ export default function Home() {
 
   return (
     <div className="min-h-full px-4 py-6 md:px-8 md:py-8 max-w-7xl mx-auto w-full">
-      <header className="mb-6">
-        <h1 className="text-2xl md:text-3xl font-bold text-zinc-50">
+      <header className="mb-8">
+        <h1 className="font-serif-display text-3xl md:text-5xl font-semibold text-[var(--foreground)] leading-tight">
           System Analizy Stanow Psychofizycznych
         </h1>
-        <p className="text-sm text-zinc-400 mt-1">
+        <p className="text-sm md:text-base text-[var(--muted)] mt-2">
           Sledz codzienne wyniki i trend sub-score&apos;ow.
         </p>
       </header>
 
       {loadError && (
-        <div className="mb-4 rounded-lg border border-red-900 bg-red-950/50 p-3 text-sm text-red-300">
+        <div className="mb-4 rounded-2xl border border-[var(--danger)]/40 bg-[#f7d8cf] p-3 text-sm text-[#8a3a26]">
           {loadError}
         </div>
       )}
 
       <div className="grid gap-4 md:grid-cols-2 mb-4">
         {loading ? (
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-500">
+          <div className="card p-8 text-center text-[var(--subtle)]">
             Loading timeline...
           </div>
         ) : (
@@ -77,11 +78,13 @@ export default function Home() {
         {!loading && records.length > 0 ? (
           <TrendChart records={records} />
         ) : (
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-500">
+          <div className="card p-8 text-center text-[var(--subtle)]">
             {loading ? "Loading trend..." : "Brak danych do wykresu."}
           </div>
         )}
       </div>
+
+      <DailyQuestions />
 
       {!loading && (todayRecord ? <TodaySummary record={todayRecord} /> : <TodayAnalysisCta />)}
     </div>

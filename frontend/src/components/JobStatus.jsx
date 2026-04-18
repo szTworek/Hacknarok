@@ -54,34 +54,36 @@ export default function JobStatus({ jobId, onDone }) {
 
   if (!jobId) {
     return (
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 flex items-center justify-center text-sm text-zinc-500">
+      <div className="card p-5 flex items-center justify-center text-sm text-[var(--subtle)]">
         Nagraj wideo, zeby uruchomic analize.
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-col gap-3">
+    <div className="card p-5 flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-zinc-100">Status analizy</h2>
-        <span className="text-xs font-mono text-zinc-500">{jobId}</span>
+        <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)]">
+          Status analizy
+        </h2>
+        <span className="text-xs font-mono text-[var(--subtle)]">{jobId}</span>
       </div>
 
       {errorMsg && (
-        <p className="text-sm text-red-400">Blad: {errorMsg}</p>
+        <p className="text-sm text-[#c06450]">Blad: {errorMsg}</p>
       )}
 
       {status === "processing" && (
         <div className="flex items-center gap-3">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-zinc-600 border-t-blue-400" />
-          <span className="text-sm text-zinc-300">
+          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--border)] border-t-[var(--accent-blue)]" />
+          <span className="text-sm text-[var(--foreground)]">
             {ROTATING_MESSAGES[messageIdx]}
           </span>
         </div>
       )}
 
       {status === "done" && (
-        <p className="text-sm text-emerald-400">Gotowe — wynik dodany do historii.</p>
+        <p className="text-sm text-[#5fa683]">Gotowe — wynik dodany do historii.</p>
       )}
     </div>
   );

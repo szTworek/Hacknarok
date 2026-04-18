@@ -1,14 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  --background: #e9ddb9;
+  --surface: #fff8e6;
+  --surface-muted: #f5ebcc;
+  --border: #e5d9b3;
+  --foreground: #1f1d1a;
+  --muted: #6b6558;
+  --subtle: #8a8479;
+  --accent-yellow: #f4c842;
+  --accent-yellow-hover: #ecbc2a;
+  --accent-green: #8fcaa8;
+  --accent-peach: #f0b39e;
+  --accent-blue: #a6c4db;
+  --accent-lavender: #b5a7d4;
+  --danger: #d17a66;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-green: var(--accent-green);
+  --color-accent-peach: var(--accent-peach);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-lavender: var(--accent-lavender);
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -18,33 +41,51 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+.font-serif-display {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgba(31, 29, 26, 0.04);
+}
+
+.card-muted {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+}
+
 /* ---------- react-calendar-heatmap overrides ---------- */
 .react-calendar-heatmap text {
-  fill: #71717a;
+  fill: #8a8479;
   font-size: 8px;
 }
 
 .react-calendar-heatmap rect {
-  rx: 2;
-  ry: 2;
+  rx: 3;
+  ry: 3;
   cursor: pointer;
   transition: transform 0.15s ease;
 }
 
 .react-calendar-heatmap rect:hover {
-  stroke: #fafafa;
+  stroke: #1f1d1a;
   stroke-width: 1px;
 }
 
 .react-calendar-heatmap .heat-empty {
-  fill: #27272a;
+  fill: #efe3c0;
 }
 .react-calendar-heatmap .heat-red {
-  fill: #dc2626;
+  fill: #e8907d;
 }
 .react-calendar-heatmap .heat-yellow {
-  fill: #eab308;
+  fill: #f4c842;
 }
 .react-calendar-heatmap .heat-green {
-  fill: #10b981;
+  fill: #8fcaa8;
 }

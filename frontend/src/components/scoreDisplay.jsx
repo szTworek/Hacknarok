@@ -1,27 +1,34 @@
 "use client";
 
 export function scoreColor(score) {
-  if (score < 50) return "bg-red-500";
-  if (score < 70) return "bg-yellow-500";
-  return "bg-emerald-500";
+  if (score < 50) return "bg-[#e8907d]";
+  if (score < 70) return "bg-[#f4c842]";
+  return "bg-[#8fcaa8]";
 }
 
 export function scoreTextColor(score) {
-  if (score < 50) return "text-red-400";
-  if (score < 70) return "text-yellow-400";
-  return "text-emerald-400";
+  if (score < 50) return "text-[#c06450]";
+  if (score < 70) return "text-[#b8901f]";
+  return "text-[#5fa683]";
 }
 
-export function ProgressBar({ label, value }) {
+const CATEGORY_BG = {
+  fatigue: "bg-[#dce9f2]",
+  stress: "bg-[#f6d9cf]",
+  cognitive_load: "bg-[#f9ecc2]",
+  apathy: "bg-[#e2daf0]",
+};
+
+export function ProgressBar({ label, value, tone }) {
   return (
     <div>
-      <div className="flex justify-between text-xs text-zinc-400 mb-1">
-        <span>{label}</span>
-        <span className="font-mono">{value}</span>
+      <div className="flex justify-between text-xs text-[var(--muted)] mb-1.5">
+        <span className="font-medium">{label}</span>
+        <span className="font-mono text-[var(--foreground)]">{value}</span>
       </div>
-      <div className="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
+      <div className={`h-2 w-full rounded-full overflow-hidden ${tone ?? "bg-[var(--surface-muted)]"}`}>
         <div
-          className={`h-full ${scoreColor(100 - value)}`}
+          className={`h-full rounded-full ${scoreColor(100 - value)}`}
           style={{ width: `${value}%` }}
         />
       </div>
@@ -31,9 +38,9 @@ export function ProgressBar({ label, value }) {
 
 export function Field({ label, value }) {
   return (
-    <div className="flex justify-between text-xs py-1 border-b border-zinc-800">
-      <span className="text-zinc-400">{label}</span>
-      <span className="font-mono text-zinc-200">{value}</span>
+    <div className="flex justify-between text-xs py-1.5 border-b border-[var(--border)]/70">
+      <span className="text-[var(--muted)]">{label}</span>
+      <span className="font-mono text-[var(--foreground)]">{value}</span>
     </div>
   );
 }
@@ -41,26 +48,28 @@ export function Field({ label, value }) {
 export function RecordDetails({ record }) {
   return (
     <>
-      <div className="mb-6 rounded-lg bg-zinc-900 p-4 text-center">
-        <p className="text-xs uppercase tracking-wide text-zinc-500 mb-1">Daily Score</p>
-        <p className={`text-6xl font-bold ${scoreTextColor(record.daily_score)}`}>
+      <div className="mb-6 card-muted p-6 text-center">
+        <p className="text-xs uppercase tracking-wide text-[var(--subtle)] mb-2">Daily Score</p>
+        <p className={`font-serif-display text-7xl font-semibold ${scoreTextColor(record.daily_score)}`}>
           {record.daily_score}
         </p>
       </div>
 
-      <div className="mb-6 space-y-3">
-        <h3 className="text-sm font-semibold text-zinc-200">Sub-score</h3>
-        <ProgressBar label="Fatigue" value={record.fatigue} />
-        <ProgressBar label="Stress" value={record.stress} />
-        <ProgressBar label="Cognitive Load" value={record.cognitive_load} />
-        <ProgressBar label="Apathy" value={record.apathy} />
+      <div className="mb-6 space-y-4">
+        <h3 className="font-serif-display text-lg font-semibold text-[var(--foreground)]">Sub-score</h3>
+        <ProgressBar label="Fatigue" value={record.fatigue} tone={CATEGORY_BG.fatigue} />
+        <ProgressBar label="Stress" value={record.stress} tone={CATEGORY_BG.stress} />
+        <ProgressBar label="Cognitive Load" value={record.cognitive_load} tone={CATEGORY_BG.cognitive_load} />
+        <ProgressBar label="Apathy" value={record.apathy} tone={CATEGORY_BG.apathy} />
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold text-zinc-200 mb-2">Raw signals</h3>
+        <h3 className="font-serif-display text-lg font-semibold text-[var(--foreground)] mb-3">
+          Raw signals
+        </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <h4 className="text-xs font-semibold text-blue-300 mb-1">Video</h4>
+          <div className="rounded-2xl bg-[#dce9f2] p-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-[#3f6c8a] mb-2">Video</h4>
             <Field label="PERCLOS" value={record.raw_features.perclos} />
             <Field label="Blink rate" value={record.raw_features.blink_rate} />
             <Field
@@ -71,8 +80,8 @@ export function RecordDetails({ record }) {
               }
             />
           </div>
-          <div>
-            <h4 className="text-xs font-semibold text-amber-300 mb-1">Audio</h4>
+          <div className="rounded-2xl bg-[#f9ecc2] p-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-[#8a6d1f] mb-2">Audio</h4>
             <Field label="Jitter" value={record.raw_features.jitter} />
             <Field label="Shimmer" value={record.raw_features.shimmer} />
             <Field label="F0 variance" value={record.raw_features.f0_variance} />
@@ -80,8 +89,8 @@ export function RecordDetails({ record }) {
             <Field label="Arousal" value={record.raw_features.arousal} />
             <Field label="Valence" value={record.raw_features.valence} />
           </div>
-          <div>
-            <h4 className="text-xs font-semibold text-purple-300 mb-1">Text</h4>
+          <div className="rounded-2xl bg-[#e2daf0] p-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-[#6a5a8f] mb-2">Text</h4>
             <Field label="Pause ratio" value={record.raw_features.pause_ratio} />
             <Field label="Fillers" value={record.raw_features.filler_count} />
             <Field label="Stress markers" value={record.raw_features.stress_markers} />

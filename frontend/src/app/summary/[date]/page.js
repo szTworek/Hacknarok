@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getDay } from "../../api-client";
 import { RecordDetails } from "../../../components/scoreDisplay";
+import DayQuestions from "../../../components/DayQuestions";
 
 export default function SummaryPage() {
   const params = useParams();
@@ -30,28 +31,30 @@ export default function SummaryPage() {
     <div className="min-h-full px-4 py-6 md:px-8 md:py-8 max-w-5xl mx-auto w-full">
       <Link
         href="/"
-        className="inline-flex items-center gap-1 mb-4 text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
+        className="inline-flex items-center gap-1 mb-5 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
       >
         ← Wróć do dashboardu
       </Link>
 
-      <header className="mb-6">
-        <p className="text-xs uppercase tracking-wide text-zinc-500">Podsumowanie</p>
-        <h1 className="text-2xl md:text-3xl font-bold text-zinc-50">{date}</h1>
+      <header className="mb-8">
+        <p className="text-xs uppercase tracking-wide text-[var(--subtle)]">Podsumowanie</p>
+        <h1 className="font-serif-display text-3xl md:text-5xl font-semibold text-[var(--foreground)] leading-tight mt-1">
+          {date}
+        </h1>
       </header>
 
       {loading && (
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-500">
+        <div className="card p-8 text-center text-[var(--subtle)]">
           Loading...
         </div>
       )}
 
       {!loading && errorMsg && (
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center">
-          <p className="text-sm text-red-400 mb-3">{errorMsg}</p>
+        <div className="card p-8 text-center">
+          <p className="text-sm text-[#c06450] mb-4">{errorMsg}</p>
           <Link
             href="/"
-            className="inline-block rounded-lg bg-zinc-800 px-4 py-2 text-sm text-zinc-200 hover:bg-zinc-700 transition-colors"
+            className="inline-block rounded-full bg-[var(--accent-yellow)] px-5 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--accent-yellow-hover)] transition-colors"
           >
             Wróć do dashboardu
           </Link>
@@ -59,9 +62,12 @@ export default function SummaryPage() {
       )}
 
       {!loading && record && (
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5">
-          <RecordDetails record={record} />
-        </div>
+        <>
+          <div className="card p-6">
+            <RecordDetails record={record} />
+          </div>
+          <DayQuestions date={date} />
+        </>
       )}
     </div>
   );

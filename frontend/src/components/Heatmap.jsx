@@ -27,13 +27,15 @@ export default function Heatmap({ records, onDayClick }) {
   startDate.setDate(today.getDate() - 60);
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="text-lg font-semibold text-zinc-100">Daily Score (ostatnie 60 dni)</h2>
-        <div className="flex items-center gap-3 text-xs text-zinc-400">
-          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-red-500" /> &lt;50</span>
-          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-yellow-500" /> 50–70</span>
-          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-emerald-500" /> &gt;70</span>
+    <div className="card p-5">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)]">
+          Daily Score (ostatnie 60 dni)
+        </h2>
+        <div className="flex items-center gap-3 text-xs text-[var(--muted)]">
+          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-[#e8907d]" /> &lt;50</span>
+          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-[#f4c842]" /> 50–70</span>
+          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-[#8fcaa8]" /> &gt;70</span>
         </div>
       </div>
 

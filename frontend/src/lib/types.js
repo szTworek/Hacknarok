@@ -37,4 +37,11 @@
  * @property {string|null} [error]
  */
 
+/**
+ * @typedef {Object} DailyQuestionSet
+ * @property {string} date                 ISO YYYY-MM-DD
+ * @property {string[]} questions          zawsze 3 pytania
+ * @property {string|null} [answer_summary] opisowe streszczenie calego dnia
+ */
+
 export {};

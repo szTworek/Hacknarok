@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Recorder from "../../components/Recorder";
 import JobStatus from "../../components/JobStatus";
+import DailyQuestions from "../../components/DailyQuestions";
 
 function todayIso() {
   const d = new Date();
@@ -30,17 +31,21 @@ export default function AnalyzePage() {
     <div className="min-h-full px-4 py-6 md:px-8 md:py-8 max-w-7xl mx-auto w-full">
       <Link
         href="/"
-        className="inline-flex items-center gap-1 mb-4 text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
+        className="inline-flex items-center gap-1 mb-5 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
       >
         ← Wróć do dashboardu
       </Link>
 
-      <header className="mb-6">
-        <h1 className="text-2xl md:text-3xl font-bold text-zinc-50">Nowa analiza</h1>
-        <p className="text-sm text-zinc-400 mt-1">
+      <header className="mb-8">
+        <h1 className="font-serif-display text-3xl md:text-5xl font-semibold text-[var(--foreground)] leading-tight">
+          Nowa analiza
+        </h1>
+        <p className="text-sm md:text-base text-[var(--muted)] mt-2">
           Nagraj 2 min wideo. Po zakończeniu zostaniesz przeniesiony do podsumowania.
         </p>
       </header>
+
+      <DailyQuestions />
 
       <div className="grid gap-4 md:grid-cols-2">
         <Recorder onJobStarted={setActiveJobId} />
