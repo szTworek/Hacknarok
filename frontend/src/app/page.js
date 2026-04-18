@@ -7,6 +7,7 @@ import TrendChart from "../components/TrendChart";
 import TodaySummary from "../components/TodaySummary";
 import TodayAnalysisCta from "../components/TodayAnalysisCta";
 import DayQuestions from "../components/DayQuestions";
+import StreakCounter from "../components/StreakCounter";
 import { getTimeline } from "./api-client";
 
 function todayIso() {
@@ -95,6 +96,8 @@ export default function Home() {
       )}
 
       {!loading && !todayRecord && <TodayAnalysisCta />}
+      
+      {!loading && records.length > 0 && <StreakCounter records={records} />}
 
       <div className="flex flex-col gap-4 mb-4">
         {loading ? (
