@@ -90,7 +90,7 @@ def blink_focus_factor(blink_rate):
 blink_factor = blink_focus_factor(blink_rate_per_min)
 
 # short session handling
-if duration_seconds < 10:
+if duration_seconds < 1:
     blink_weight = 0.2
 else:
     blink_weight = 0.7
