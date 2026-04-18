@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Psychophysical Analysis System - Frontend
 
-## Getting Started
+Next.js 16 frontend for the psychophysical analysis dashboard.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Start development server:**
+   ```bash
+   npm run dev
+   ```
+   
+   Frontend will run on http://localhost:3000
+
+3. **Make sure backend is running:**
+   The frontend expects the backend API at `http://localhost:8000`
+
+## Features
+
+- **Video Recording**: Record 2-minute sessions directly in the browser using MediaRecorder API
+- **Real-time Analysis**: Upload recordings and track analysis progress with polling
+- **Calendar Heatmap**: Visualize daily scores over the last 60 days
+- **Trend Charts**: View sub-score trends (fatigue, stress, cognitive load, apathy)
+- **Detailed Drill-down**: Click any day to see complete breakdown with raw features
+
+## Project Structure
+
+```
+frontend/src/
+├── app/
+│   ├── page.js              # Main dashboard page
+│   ├── layout.js            # Root layout with metadata
+│   └── globals.css          # Global styles (TailwindCSS)
+├── components/
+│   ├── Recorder.jsx         # Video recording component
+│   ├── JobStatus.jsx        # Analysis status with polling
+│   ├── Heatmap.jsx          # Calendar heatmap visualization
+│   ├── TrendChart.jsx       # Line chart for sub-scores
+│   └── DayDetail.jsx        # Side panel with detailed breakdown
+└── lib/
+    └── api.js               # API client for backend communication
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Components
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Recorder.jsx
+- Uses `navigator.mediaDevices.getUserMedia()` for camera/mic access
+- MediaRecorder API for video capture
+- 2:00 countdown timer with auto-stop
+- Manual stop available after 10 seconds
+- Video preview before upload
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### JobStatus.jsx
+- Polls `/api/status/{job_id}` every 2 seconds
+- Rotating status messages for better UX
+- Shows completion/error states
+- Triggers timeline refresh on completion
 
-## Learn More
+### Heatmap.jsx
+- Uses `react-calendar-heatmap` library
+- Color scale: red (<50) → yellow (50-70) → green (>70)
+- Click handler for day selection
+- Pulse animation for newly added days
 
-To learn more about Next.js, take a look at the following resources:
+### TrendChart.jsx
+- Uses Recharts `LineChart` component
+- 4 lines: fatigue, stress, cognitive load, apathy
+- Toggle line visibility via legend
+- Responsive design
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### DayDetail.jsx
+- Slide-in panel from right
+- Large daily score display
+- Sub-scores as progress bars
+- Raw features organized by modality (Video/Audio/Text)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Integration
 
-## Deploy on Vercel
+All API calls go through `src/lib/api.js`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `uploadVideo(file)` - POST to `/api/analyze`
+- `getJobStatus(jobId)` - GET from `/api/status/{job_id}`
+- `getTimeline()` - GET from `/api/timeline`
+- `getDayDetail(date)` - GET from `/api/day/{date}`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment Variables
+
+Create `.env.local` to override API URL:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+## Browser Compatibility
+
+- **MediaRecorder API**: Chrome 47+, Firefox 25+, Safari 14.1+
+- **getUserMedia**: Modern browsers with HTTPS or localhost
+- **WebM format**: Supported in Chrome, Firefox, Edge
+
+## Development Notes
+
+- Uses Next.js 16 App Router (not Pages Router)
+- TailwindCSS v4 for styling
+- Dark mode support via `prefers-color-scheme`
+- No TypeScript (uses JavaScript as per project setup)
+- Client-side rendering for interactive components (`'use client'`)
+
+## Building for Production
+
+```bash
+npm run build
+npm start
+```
+
+## Troubleshooting
+
+**Camera/microphone not working:**
+- Ensure HTTPS or localhost
+- Check browser permissions
+- Try different browser
+
+**API connection failed:**
+- Verify backend is running on port 8000
+- Check CORS settings in backend
+- Verify `NEXT_PUBLIC_API_URL` if using custom URL
+
+**Heatmap not showing data:**
+- Run `python -m app.seed` in backend to generate demo data
+- Check browser console for API errors
+- Verify backend `/api/timeline` returns data
