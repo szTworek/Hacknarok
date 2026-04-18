@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Heatmap from "../components/Heatmap";
 import TrendChart from "../components/TrendChart";
@@ -22,6 +22,11 @@ export default function Home() {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
+  
+  const heatmapRef = useRef(null);
+  const trendRef = useRef(null);
+  const summaryRef = useRef(null);
+  const questionsRef = useRef(null);
 
   const refetchTimeline = useCallback(async () => {
     try {
@@ -38,6 +43,38 @@ export default function Home() {
   useEffect(() => {
     refetchTimeline();
   }, [refetchTimeline]);
+
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("scroll-visible");
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    const refs = [heatmapRef, trendRef, summaryRef, questionsRef];
+    refs.forEach((ref) => {
+      if (ref.current) {
+        observer.observe(ref.current);
+      }
+    });
+
+    return () => {
+      refs.forEach((ref) => {
+        if (ref.current) {
+          observer.unobserve(ref.current);
+        }
+      });
+    };
+  }, [loading, records]);
 
   const handleDayClick = useCallback(
     (date) => {
@@ -61,32 +98,42 @@ export default function Home() {
 
       <div className="flex flex-col gap-4 mb-4">
         {loading ? (
-          <div className="card p-8 text-center text-[var(--subtle)] animate-fade-in">
-            Loading timeline...
+          <div className="card p-5 animate-fade-in">
+            <div className="skeleton skeleton-title"></div>
+            <div className="space-y-2">
+              <div className="skeleton skeleton-text"></div>
+              <div className="skeleton skeleton-text"></div>
+              <div className="skeleton skeleton-text" style={{ width: '80%' }}></div>
+            </div>
           </div>
         ) : (
-          <div className="animate-fade-in-up">
+          <div ref={heatmapRef} className="scroll-animate">
             <Heatmap records={records} onDayClick={handleDayClick} />
           </div>
         )}
 
-        {!loading && records.length > 0 ? (
-          <div className="animate-fade-in-up anim-delay-75">
+        {loading ? (
+          <div className="card p-5 animate-fade-in">
+            <div className="skeleton skeleton-title"></div>
+            <div className="h-48 skeleton"></div>
+          </div>
+        ) : records.length > 0 ? (
+          <div ref={trendRef} className="scroll-animate scroll-delay-100">
             <TrendChart records={records} />
           </div>
         ) : (
           <div className="card p-8 text-center text-[var(--subtle)] animate-fade-in">
-            {loading ? "Loading trend..." : "No data yet."}
+            No data yet.
           </div>
         )}
       </div>
 
       {!loading && todayRecord && (
         <>
-          <div className="animate-fade-in-up anim-delay-150">
+          <div ref={summaryRef} className="scroll-animate scroll-delay-200">
             <TodaySummary record={todayRecord} />
           </div>
-          <div className="animate-fade-in-up anim-delay-225">
+          <div ref={questionsRef} className="scroll-animate scroll-delay-300">
             <DayQuestions date={todayRecord.date} />
           </div>
         </>
@@ -94,3 +141,5 @@ export default function Home() {
     </div>
   );
 }
+
+// Made with Bob

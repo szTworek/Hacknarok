@@ -77,9 +77,15 @@ export default function JobStatus({ jobId, onDone }) {
         )}
 
         {status === "done" && (
-          <span className="text-base md:text-lg text-[var(--accent-green)] animate-pop-in">
-            Done — opening summary…
-          </span>
+          <div className="flex flex-col items-center gap-3 success-feedback">
+            <div className="text-5xl">✓</div>
+            <span className="text-base md:text-lg text-[var(--accent-green)] font-semibold">
+              Analysis Complete!
+            </span>
+            <span className="text-sm text-[var(--surface)]">
+              Opening summary…
+            </span>
+          </div>
         )}
 
         {errorMsg && (
