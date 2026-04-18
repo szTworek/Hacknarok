@@ -111,6 +111,7 @@ export default function Recorder({ onJobStarted }) {
   const mm = String(Math.floor(remaining / 60)).padStart(2, "0");
   const ss = String(remaining % 60).padStart(2, "0");
   const canStop = elapsed >= MIN_SECONDS;
+  const progress = (elapsed / MAX_SECONDS) * 100;
 
   return (
     <div className="card p-5 flex flex-col gap-3">
@@ -124,6 +125,15 @@ export default function Recorder({ onJobStarted }) {
           </span>
         )}
       </div>
+
+      {recording && (
+        <div className="relative h-2 bg-[var(--surface-muted)] rounded-full overflow-hidden border-2 border-[var(--ink)]">
+          <div
+            className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#f4c842] to-[#8fcaa8] transition-all duration-300 ease-linear"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      )}
 
       <div
         className={`aspect-video w-full overflow-hidden rounded-xl border-[3px] border-[#1f1d1a] shadow-[6px_6px_0_0_#1f1d1a] bg-[#1f1d1a] ${
