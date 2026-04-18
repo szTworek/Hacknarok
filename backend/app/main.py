@@ -1,3 +1,5 @@
+import logging
+from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -15,12 +17,25 @@ from .models import (
     ScoreRecord,
     TimelineResponse,
 )
+from .pipeline import model_loader
 from .pipeline.runner import run_pipeline
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger(__name__)
 
 RECORDINGS_DIR = Path("./recordings")
 RECORDINGS_DIR.mkdir(parents=True, exist_ok=True)
 
-app = FastAPI(title="Psychophysical State Analysis API")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("lifespan: preloading ML models...")
+    model_loader.preload_all()
+    logger.info("lifespan: ready to serve")
+    yield
+
+
+app = FastAPI(title="Psychophysical State Analysis API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

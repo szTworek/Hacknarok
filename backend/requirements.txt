@@ -42,4 +42,17 @@ uvicorn==0.44.0
 watchfiles==1.1.1
 websockets==16.0
 
-# TODO hackathon: dodac torch, openai-whisper, mediapipe, deepface, librosa, transformers
+# ML pipeline (multimodal features integration)
+torch
+torchvision
+Pillow
+numpy
+scipy
+opencv-python
+ffmpeg-python
+librosa
+opensmile
+mediapipe
+transformers
+huggingface_hub
+openai-whisper

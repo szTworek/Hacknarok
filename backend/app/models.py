@@ -22,6 +22,25 @@ class RawFeatures(BaseModel):
     sentiment: float
 
 
+class Traits(BaseModel):
+    """Secondary scoring track ported from `heuristic.py` (7 traits in 0..1).
+
+    Kept alongside the 4-subscore model from scoring.py; displayed as a radar on UI.
+    Will be unified with scoring.py later.
+    """
+
+    positivity: float
+    energy: float
+    engagement: float
+    focus: float
+    emotional_stability: float
+    expressiveness: float
+    fatigue: float
+    # Raw distributions kept alongside for UI debug / future tuning
+    emotion_distribution_8: dict[str, float] = Field(default_factory=dict)
+    mental_distribution: dict[str, float] = Field(default_factory=dict)
+
+
 class ScoreRecord(BaseModel):
     date: str = Field(..., description="ISO date YYYY-MM-DD")
     daily_score: int
@@ -30,6 +49,7 @@ class ScoreRecord(BaseModel):
     cognitive_load: int
     apathy: int
     raw_features: RawFeatures
+    traits: Optional[Traits] = None  # heuristic radar (added by integration branch)
 
 
 class JobStatus(BaseModel):

@@ -1,0 +1,1686 @@
+{
+  "session": [
+    {
+      "timestamp": "2026-04-18T21:48:34.446249Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.298,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:34.473533Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.235,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:34.507120Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.204,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:34.676464Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.212,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:34.708623Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.233,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:34.744023Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.252,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:34.974041Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.309,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.011266Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.346,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.045802Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.362,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.264285Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.366,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.302502Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.369,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.334175Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.377,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.557467Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.382,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.591870Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.382,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.625207Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.38,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.853823Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.378,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.882208Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.373,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:35.917378Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.369,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.125064Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.373,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.159225Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.385,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.187529Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.391,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.599360Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.392,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.632776Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.393,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.669314Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.393,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.856119Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.387,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.881231Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.385,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:36.916479Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.389,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:37.124121Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.393,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:37.156714Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.387,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:37.186033Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.379,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:37.790265Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.37,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:39.338694Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.349,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:39.372095Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.353,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:39.554667Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.356,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:39.590037Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.359,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:39.629324Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.362,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:39.801956Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.364,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:39.826826Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.365,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:39.861188Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.365,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:40.081137Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.364,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:40.107919Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.362,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:41.586908Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.359,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:42.396972Z",
+      "modality": "audio",
+      "arousal": 0.4054,
+      "valence": 0.6022,
+      "jitter": 0.012078,
+      "shimmer": 1.491649,
+      "f0_variance": 16.882676,
+      "speech_rate_wpm": 187.5
+    },
+    {
+      "timestamp": "2026-04-18T21:48:43.537652Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.362,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:43.571736Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.358,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:43.754667Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.362,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:43.787200Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.368,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:43.820735Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.376,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:43.998197Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.384,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:44.035125Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.388,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:44.066346Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.39,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:44.245636Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.392,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:44.273871Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.396,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:44.312599Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.403,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.147029Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.411,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.189601Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.412,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.225470Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.414,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.278330Z",
+      "modality": "audio",
+      "arousal": 0.5797,
+      "valence": 0.4477,
+      "jitter": 0.043976,
+      "shimmer": 2.147734,
+      "f0_variance": 301168.418803,
+      "speech_rate_wpm": 138.89
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.403886Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.412,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.432520Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.363,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.467070Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.34,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.622810Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.332,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.652279Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.329,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.686379Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.329,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.880591Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.374,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.924458Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.39,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:46.965883Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.396,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:48.917027Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.398,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:48.949341Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.401,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:48.980335Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.401,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:49.038837Z",
+      "modality": "audio",
+      "arousal": 0.5405,
+      "valence": 0.53,
+      "jitter": 0.065974,
+      "shimmer": 2.240263,
+      "f0_variance": 98364.819636,
+      "speech_rate_wpm": 240.0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:49.164481Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.403,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:49.196956Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.404,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:49.229857Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.402,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:49.592511Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.402,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:51.906897Z",
+      "modality": "audio",
+      "arousal": 0.5234,
+      "valence": 0.6396,
+      "jitter": 0.071657,
+      "shimmer": 2.235158,
+      "f0_variance": 60319.581647,
+      "speech_rate_wpm": 240.0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:51.937949Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.417,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:51.964154Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.428,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:51.997311Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.434,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:52.209624Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.439,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:52.252413Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.44,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:52.285609Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.441,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:54.380049Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.439,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:54.401618Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.0,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:54.443363Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.42,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:54.734867Z",
+      "modality": "audio",
+      "arousal": 0.4458,
+      "valence": 0.4986,
+      "jitter": 0.048174,
+      "shimmer": 2.229433,
+      "f0_variance": 92032.483481,
+      "speech_rate_wpm": 240.0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:54.743756Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.402,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:54.771087Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.385,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:54.802739Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.365,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:54.990202Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.345,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:55.017429Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.341,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:55.050312Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.338,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:56.780505Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.333,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:56.812175Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.339,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:56.843272Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.348,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:57.150680Z",
+      "modality": "audio",
+      "arousal": 0.459,
+      "valence": 0.4505,
+      "jitter": 0.039533,
+      "shimmer": 2.227459,
+      "f0_variance": 93306.055933,
+      "speech_rate_wpm": 240.0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:57.168616Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.361,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:57.201555Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.381,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:57.236833Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.353,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:57.420083Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.35,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:57.445284Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.35,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:57.486285Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.358,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:59.480358Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.359,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:59.504484Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.0,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:59.549069Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.383,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:59.778332Z",
+      "modality": "audio",
+      "arousal": 0.402,
+      "valence": 0.3973,
+      "jitter": 0.022044,
+      "shimmer": 1.268696,
+      "f0_variance": 332994.955938,
+      "speech_rate_wpm": 234.38
+    },
+    {
+      "timestamp": "2026-04-18T21:48:59.869594Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.372,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:59.905317Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.355,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:48:59.937619Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.328,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:00.187282Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.303,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:00.225964Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.313,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:00.273253Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.321,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.129337Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.329,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.160065Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.349,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.191904Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.382,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.216717Z",
+      "modality": "audio",
+      "arousal": 0.4246,
+      "valence": 0.3386,
+      "jitter": 0.032161,
+      "shimmer": 1.263665,
+      "f0_variance": 13329.874935,
+      "speech_rate_wpm": 170.45
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.372565Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.4,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.398627Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.423,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.432468Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.421,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.633631Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.361,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.897176Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.314,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:02.921022Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.302,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:04.792105Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.292,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:04.828308Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.307,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:04.858736Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.359,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:04.980271Z",
+      "modality": "audio",
+      "arousal": 0.4756,
+      "valence": 0.41,
+      "jitter": 0.297223,
+      "shimmer": 3.208146,
+      "f0_variance": 23727.016463,
+      "speech_rate_wpm": 0.0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:05.083798Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.386,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:05.117190Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.38,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:05.147955Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.343,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:05.405731Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.279,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:05.444568Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.242,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:05.564845Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.215,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:07.566604Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.198,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:07.572561Z",
+      "modality": "audio",
+      "arousal": 0.4191,
+      "valence": 0.6116,
+      "jitter": 0.0,
+      "shimmer": 0.0,
+      "f0_variance": 8.614003,
+      "speech_rate_wpm": 222.22
+    },
+    {
+      "timestamp": "2026-04-18T21:49:07.593521Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.224,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:07.628432Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.279,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:07.800863Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.315,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:07.830812Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.34,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:07.863034Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.354,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:08.168616Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.356,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:08.207716Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.359,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:09.785690Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.359,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:10.112226Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.363,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:10.121019Z",
+      "modality": "audio",
+      "arousal": 0.4466,
+      "valence": 0.3581,
+      "jitter": 0.008197,
+      "shimmer": 0.860027,
+      "f0_variance": 204.62199,
+      "speech_rate_wpm": 240.0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:10.148490Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.366,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:10.182552Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.366,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:10.380231Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.361,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:10.405659Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.356,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:10.440987Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.348,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.161184Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.34,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.195866Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.338,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.228824Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.339,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.484632Z",
+      "modality": "audio",
+      "arousal": 0.4827,
+      "valence": 0.4107,
+      "jitter": 0.014433,
+      "shimmer": 1.177992,
+      "f0_variance": 17207.656756,
+      "speech_rate_wpm": 223.21
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.546814Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.343,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.575345Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.351,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.609257Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.361,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.819896Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.367,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.852387Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.372,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:12.885034Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.377,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:14.601498Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.381,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:14.635272Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.383,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:14.668420Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.382,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:14.821620Z",
+      "modality": "audio",
+      "arousal": 0.5008,
+      "valence": 0.4109,
+      "jitter": 0.043891,
+      "shimmer": 1.339933,
+      "f0_variance": 10.37746,
+      "speech_rate_wpm": 147.06
+    },
+    {
+      "timestamp": "2026-04-18T21:49:14.926531Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.381,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:14.963087Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.376,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:14.998013Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.368,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:15.173796Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.361,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:15.204603Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.36,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:15.239056Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.361,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:16.779908Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.365,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:16.814376Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.371,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:16.844307Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.379,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.012185Z",
+      "modality": "audio",
+      "arousal": 0.5138,
+      "valence": 0.4434,
+      "jitter": 0.061515,
+      "shimmer": 1.423385,
+      "f0_variance": 0.0,
+      "speech_rate_wpm": 0.0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.112519Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.375,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.144873Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.367,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.178018Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.362,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.365036Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.356,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.389682Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.351,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.427894Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.353,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.683071Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.36,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:17.718000Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.365,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:19.104164Z",
+      "modality": "vision",
+      "emotion": "sad",
+      "ear": 0.368,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:19.450896Z",
+      "modality": "audio",
+      "arousal": 0.7421,
+      "valence": 0.773,
+      "jitter": 0.0,
+      "shimmer": 0.0,
+      "f0_variance": 0.0,
+      "speech_rate_wpm": 194.17
+    },
+    {
+      "timestamp": "2026-04-18T21:49:19.475365Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.368,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:19.512299Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.364,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:19.545718Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.357,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:19.721476Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.35,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:19.747530Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.343,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:19.785585Z",
+      "modality": "vision",
+      "emotion": "happy",
+      "ear": 0.34,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:20.063701Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.342,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:20.093446Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.345,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:21.455416Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.349,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:21.732618Z",
+      "modality": "audio",
+      "arousal": 0.4818,
+      "valence": 0.5023,
+      "jitter": 0.01207,
+      "shimmer": 0.669664,
+      "f0_variance": 199.863153,
+      "speech_rate_wpm": 240.0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:21.759408Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.355,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:21.785900Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.36,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:21.822572Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.363,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:22.011231Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.365,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:22.038232Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.37,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:22.070704Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.373,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:22.319767Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.377,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:22.345768Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.381,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:23.661870Z",
+      "modality": "vision",
+      "emotion": "anger",
+      "ear": 0.382,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:23.941634Z",
+      "modality": "audio",
+      "arousal": 0.4365,
+      "valence": 0.3657,
+      "jitter": 0.072898,
+      "shimmer": 1.973588,
+      "f0_variance": 454098.511972,
+      "speech_rate_wpm": 227.27
+    },
+    {
+      "timestamp": "2026-04-18T21:49:23.985962Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.381,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:24.010770Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.379,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    },
+    {
+      "timestamp": "2026-04-18T21:49:24.045730Z",
+      "modality": "vision",
+      "emotion": "neutral",
+      "ear": 0.375,
+      "blink_count": 0,
+      "last_blink_duration": 0
+    }
+  ]
+}
