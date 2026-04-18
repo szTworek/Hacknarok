@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RecordDetails } from "./scoreDisplay";
 import Confetti from "./Confetti";
+import ShareButton from "./ShareButton";
 
 export default function TodaySummary({ record }) {
   const [showConfetti, setShowConfetti] = useState(false);
@@ -29,13 +30,16 @@ export default function TodaySummary({ record }) {
             {record.date}
           </h2>
         </div>
-        <Link
-          href={`/summary/${record.date}`}
-          className="btn-brutal btn-brutal-outline btn-brutal-sm"
-        >
-          <span>Details</span>
-          <span className="link-arrow ml-1">→</span>
-        </Link>
+        <div className="flex gap-2">
+          <ShareButton record={record} />
+          <Link
+            href={`/summary/${record.date}`}
+            className="btn-brutal btn-brutal-outline btn-brutal-sm"
+          >
+            <span>Details</span>
+            <span className="link-arrow ml-1">→</span>
+          </Link>
+        </div>
       </div>
       <RecordDetails record={record} />
       </div>
