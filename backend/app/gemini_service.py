@@ -15,6 +15,7 @@ _FALLBACK_QUESTIONS = [
     "What can you be grateful for today?",
 ]
 _FALLBACK_DAY_SUMMARY = "no day description"
+_FALLBACK_DAY_ANALYSIS = {"summary": _FALLBACK_DAY_SUMMARY, "N": 0.0, "C": 0.0}
 
 
 def _get_model():
@@ -42,6 +43,20 @@ def _extract_json_array(text: str) -> Optional[list]:
         return json.loads(match.group(0))
     except json.JSONDecodeError:
         return None
+
+
+def _extract_json_object(text: str) -> Optional[dict]:
+    """Extract a JSON object from returned text (Gemini may wrap output)."""
+    if not text:
+        return None
+    match = re.search(r"\{.*\}", text, re.DOTALL)
+    if not match:
+        return None
+    try:
+        parsed = json.loads(match.group(0))
+    except json.JSONDecodeError:
+        return None
+    return parsed if isinstance(parsed, dict) else None
 
 
 def _format_history(history: list[dict]) -> str:
@@ -105,39 +120,57 @@ def generate_questions(history: list[dict]) -> list[str]:
 
 
 def summarize_day(questions: list[str], transcript: str) -> str:
-    """Given 3 questions and a transcript of the user's response, return ONE
-    descriptive, narrative summary of the day (2-3 sentences, in English).
-    Do not answer the questions point by point — paint an overall picture of the day.
+    """Given 3 questions and the transcript, return JSON string with:
+    - summary: descriptive day summary (2-3 sentences, English)
+    - N: negative sentiment score in [0,1]
+    - C: cognitive complexity score in [0,1]
     """
     if not transcript or not transcript.strip():
-        return _FALLBACK_DAY_SUMMARY
+        return json.dumps(_FALLBACK_DAY_ANALYSIS)
 
     model = _get_model()
     if model is None:
-        return _FALLBACK_DAY_SUMMARY
+        return json.dumps(_FALLBACK_DAY_ANALYSIS)
 
     numbered_qs = "\n".join(f"- {q}" for q in questions)
     prompt = (
         "Below are the questions asked to the user and a transcript of their response.\n"
-        "Write ONE descriptive, narrative summary of their day in English (2-3 sentences).\n"
+        "Analyze the response and return ONE JSON object with exactly these keys: summary, N, C.\n"
+        "summary: descriptive narrative summary of their day in English (2-3 sentences), "
+        "third person, neutral tone.\n"
+        "N: negative sentiment score from the transcript, normalized to [0,1].\n"
+        "C: cognitive complexity score (e.g., sentence length, vocabulary diversity), normalized to [0,1].\n"
         "Do not answer the questions point by point and do not quote the questions. "
-        "Focus on the overall picture of the day: mood, energy, what mattered, how they felt.\n"
-        "Write in the third person, in a neutral tone.\n\n"
+        "Focus on the overall picture of the day: mood, energy, what mattered, how they felt.\n\n"
         f"Questions (context, what they were asked about):\n{numbered_qs}\n\n"
         f"Transcript:\n{transcript}\n\n"
-        "Return the summary text only, no quotes, no formatting, no prefixes."
+        "Return ONLY valid JSON, no markdown, no comments, no extra keys.\n"
+        'Example: {"summary":"...", "N":0.37, "C":0.62}'
     )
 
     try:
         resp = model.generate_content(
             prompt,
-            generation_config={"temperature": 0.5},
+            generation_config={"response_mime_type": "application/json", "temperature": 0.5},
         )
-        text = (resp.text or "").strip().strip('"').strip()
-        if text:
-            return text
-        logger.warning("[gemini] summarize_day: empty response")
+        parsed = _extract_json_object(resp.text)
+        if parsed:
+            summary = str(parsed.get("summary", "")).strip()
+            try:
+                negative = float(parsed.get("N", 0.0))
+                complexity = float(parsed.get("C", 0.0))
+            except (TypeError, ValueError):
+                negative, complexity = 0.0, 0.0
+
+            result = {
+                "summary": summary or _FALLBACK_DAY_SUMMARY,
+                "N": max(0.0, min(1.0, negative)),
+                "C": max(0.0, min(1.0, complexity)),
+            }
+            return json.dumps(result)
+
+        logger.warning("[gemini] summarize_day: invalid response: %r", resp.text)
     except Exception:  # noqa: BLE001
         logger.exception("[gemini] summarize_day failed")
 
-    return _FALLBACK_DAY_SUMMARY
+    return json.dumps(_FALLBACK_DAY_ANALYSIS)
