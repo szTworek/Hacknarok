@@ -1,11 +1,27 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RecordDetails } from "./scoreDisplay";
+import Confetti from "./Confetti";
 
 export default function TodaySummary({ record }) {
+  const [showConfetti, setShowConfetti] = useState(false);
+
+  useEffect(() => {
+    // Trigger confetti if daily score is high (>70)
+    if (record?.daily_score > 70) {
+      setShowConfetti(true);
+      // Reset after animation
+      const timer = setTimeout(() => setShowConfetti(false), 3500);
+      return () => clearTimeout(timer);
+    }
+  }, [record?.daily_score]);
+
   return (
-    <div className="card card-hover p-6">
+    <>
+      <Confetti trigger={showConfetti} />
+      <div className="card p-6">
       <div className="flex items-start justify-between mb-5">
         <div>
           <p className="text-xs uppercase tracking-wide text-[var(--subtle)]">Today</p>
@@ -22,6 +38,7 @@ export default function TodaySummary({ record }) {
         </Link>
       </div>
       <RecordDetails record={record} />
-    </div>
+      </div>
+    </>
   );
 }

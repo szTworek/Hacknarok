@@ -151,7 +151,7 @@ export default function Recorder({ onJobStarted }) {
         <p className="text-sm text-[#c06450]">{permissionError}</p>
       )}
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 justify-end">
         {!recording && !blob && (
           <button
             onClick={startRecording}
@@ -172,13 +172,6 @@ export default function Recorder({ onJobStarted }) {
         {blob && !recording && (
           <>
             <button
-              onClick={handleAnalyze}
-              disabled={uploading}
-              className="btn-brutal btn-brutal-secondary"
-            >
-              {uploading ? "Uploading..." : "Analyze"}
-            </button>
-            <button
               onClick={() => {
                 setBlob(null);
                 if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -188,6 +181,13 @@ export default function Recorder({ onJobStarted }) {
               className="btn-brutal btn-brutal-outline"
             >
               Discard
+            </button>
+            <button
+              onClick={handleAnalyze}
+              disabled={uploading}
+              className="btn-brutal btn-brutal-secondary"
+            >
+              {uploading ? "Uploading..." : "Analyze"}
             </button>
           </>
         )}

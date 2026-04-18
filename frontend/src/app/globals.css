@@ -6,13 +6,17 @@
   --surface-muted: #f5ebcc;
   --border: #e5d9b3;
   --foreground: #1f1d1a;
-  --muted: #6b6558;
+  --muted: #5a5248;
   --subtle: #8a8479;
   --accent-yellow: #f4c842;
   --accent-yellow-hover: #ecbc2a;
+  --accent-yellow-gradient: linear-gradient(135deg, #f4c842 0%, #ecbc2a 100%);
   --accent-green: #8fcaa8;
+  --accent-green-gradient: linear-gradient(135deg, #8fcaa8 0%, #7ab896 100%);
   --accent-peach: #f0b39e;
+  --accent-peach-gradient: linear-gradient(135deg, #f0b39e 0%, #e8a08c 100%);
   --accent-blue: #a6c4db;
+  --accent-blue-gradient: linear-gradient(135deg, #a6c4db 0%, #91b4cf 100%);
   --accent-lavender: #b5a7d4;
   --danger: #d17a66;
   --ink: #1f1d1a;
@@ -87,9 +91,29 @@ body {
   line-height: 1.25rem;
   color: var(--ink);
   box-shadow: var(--shadow-brutal-sm);
-  transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
+  transition: transform 100ms ease, box-shadow 100ms ease, background 100ms ease;
   cursor: pointer;
   user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-brutal::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-brutal:active::before {
+  width: 300px;
+  height: 300px;
 }
 
 .btn-brutal:hover {
@@ -115,14 +139,14 @@ body {
 }
 
 .btn-brutal-primary {
-  background: var(--accent-yellow);
+  background: var(--accent-yellow-gradient);
 }
 .btn-brutal-primary:hover {
   background: var(--accent-yellow-hover);
 }
 
 .btn-brutal-secondary {
-  background: var(--accent-blue);
+  background: var(--accent-blue-gradient);
 }
 .btn-brutal-secondary:hover {
   background: #91b4cf;
@@ -224,6 +248,15 @@ body {
   box-shadow: 8px 8px 0 0 var(--ink);
 }
 
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
 .link-arrow {
   display: inline-block;
   transition: transform 150ms ease;
@@ -239,4 +272,85 @@ body {
 
 .react-calendar-heatmap rect {
   animation: fade-in 250ms ease-out both;
+}
+
+/* ---------- scroll-triggered animations ---------- */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate.scroll-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-delay-100 {
+  transition-delay: 0.1s;
+}
+
+.scroll-delay-200 {
+  transition-delay: 0.2s;
+}
+
+.scroll-delay-300 {
+  transition-delay: 0.3s;
+}
+
+/* ---------- skeleton loading ---------- */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f5ebcc 25%, #efe3c0 50%, #f5ebcc 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+.skeleton-text {
+  height: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-title {
+  height: 2rem;
+  width: 60%;
+  margin-bottom: 1rem;
+}
+
+/* ---------- success feedback ---------- */
+@keyframes success-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.success-feedback {
+  animation: success-bounce 0.5s ease-out;
+}
+
+/* ---------- confetti ---------- */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-yellow);
+  top: -10px;
+  z-index: 9999;
+  animation: confetti-fall 3s linear forwards;
+  pointer-events: none;
 }
