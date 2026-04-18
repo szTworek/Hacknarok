@@ -1,3 +1,4 @@
+import json
 import logging
 import shutil
 import sys
@@ -27,11 +28,29 @@ def _summarize_today_answers(date: str, transcript: str) -> None:
     if qset is None:
         return
     try:
-        summary = gemini_service.summarize_day(qset.questions, transcript)
-    except Exception:
+        analysis = gemini_service.summarize_day(qset.questions, transcript)
+    except Exception:  # noqa: BLE001
         logger.exception("[pipeline] summarize_day failed")
         return
-    qset.answer_summary = summary
+
+    summary_text = ""
+    negative = None
+    complexity = None
+    try:
+        parsed = json.loads(analysis)
+        summary_text = str(parsed.get("summary", "")).strip()
+
+        n_raw = parsed.get("N")
+        c_raw = parsed.get("C")
+        negative = max(0.0, min(1.0, float(n_raw))) if n_raw is not None else None
+        complexity = max(0.0, min(1.0, float(c_raw))) if c_raw is not None else None
+    except Exception:  # noqa: BLE001
+        logger.warning("[pipeline] summarize_day: expected JSON payload, got: %r", analysis)
+        summary_text = str(analysis).strip()
+
+    qset.answer_summary = summary_text or "no day description"
+    qset.answer_negative_sentiment = negative
+    qset.answer_cognitive_complexity = complexity
     questions_storage.upsert(qset)
 
 

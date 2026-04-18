@@ -113,6 +113,8 @@ def _build_history(before_date: str, days: int = 2) -> list[dict]:
                 "apathy": s.apathy if s else None,
                 "questions": q.questions if q else [],
                 "answer_summary": q.answer_summary if q else None,
+                "answer_negative_sentiment": q.answer_negative_sentiment if q else None,
+                "answer_cognitive_complexity": q.answer_cognitive_complexity if q else None,
             }
         )
     return history
