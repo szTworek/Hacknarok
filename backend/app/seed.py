@@ -1,16 +1,16 @@
 """
-Seed dataset: generuje 45 dni historii do ./data/scores.json.
+Seed dataset: generates 45 days of history into ./data/scores.json.
 
-Uruchom PRZED pierwszym startem backendu:
+Run BEFORE the first backend start:
     python -m app.seed
 
-Wzorzec daily_score:
+daily_score pattern:
     - baseline 72
-    - poniedzialki: -8..-15
-    - weekendy: +5..+10
-    - szum gaussowski sigma=6
-    - co ~10 dni "zly dzien" (-20..-25)
-raw_features generowane heurystycznie odwrotnie do scoringu zeby byly spojne.
+    - Mondays: -8..-15
+    - weekends: +5..+10
+    - Gaussian noise sigma=6
+    - every ~10 days "bad day" (-20..-25)
+raw_features are generated heuristically inverse to scoring so they stay consistent.
 """
 
 import random
@@ -23,47 +23,47 @@ NUM_DAYS = 45
 BASELINE = 72
 
 QUESTION_POOL = [
-    "Jak oceniasz swoj dzisiejszy poziom energii od rana?",
-    "Co dzisiaj najbardziej cie zmeczylo?",
-    "Czy udalo ci sie dzis zrobic sobie przerwe?",
-    "Co dzis pomoglo ci sie zrelaksowac?",
-    "Jakie mysli wracaly do ciebie dzis najczesciej?",
-    "Za co mozesz byc dzis wdzieczny?",
-    "Co bylo dzis dla ciebie najwiekszym wyzwaniem?",
-    "Czy czules sie dzis skoncentrowany w pracy?",
-    "Jak spales zeszlej nocy?",
-    "Czy rozmawiales dzis z kims bliskim?",
-    "Co by ci dzis pomoglo poczuc sie lepiej?",
-    "Jak dbales dzis o swoje cialo?",
-    "Co dzis sprawilo ci radosc, choc male?",
-    "Czy czules sie dzis przytloczony?",
-    "Jakie emocje dominowaly u ciebie dzisiaj?",
+    "How would you rate your energy level from the morning?",
+    "What drained you most today?",
+    "Did you manage to take a break today?",
+    "What helped you relax today?",
+    "Which thoughts kept coming back to you today?",
+    "What can you be grateful for today?",
+    "What was your biggest challenge today?",
+    "Did you feel focused at work today?",
+    "How did you sleep last night?",
+    "Did you talk to someone close today?",
+    "What would help you feel better today?",
+    "How did you care for your body today?",
+    "What brought you joy today, even if small?",
+    "Did you feel overwhelmed today?",
+    "Which emotions dominated for you today?",
 ]
 
-# Opisowe, narracyjne streszczenia calego dnia (2-3 zdania) parametryzowane
-# przez stress_level (0.0 = super dzien, 1.0 = bardzo ciezki).
+# Descriptive, narrative summaries of the whole day (2-3 sentences) parameterized
+# by stress_level (0.0 = great day, 1.0 = very hard).
 LOW_STRESS_SUMMARIES = [
-    "Dzien plynal spokojnie, od rana mial sporo energii i dobry humor. Krotki spacer i rozmowa z bliska osoba dodatkowo go podbudowaly.",
-    "Czul sie wypoczety po dobrej nocy, wszystko szlo gladko. Bez wiekszych stresow, skupiony i zadowolony z siebie.",
-    "Udany dzien pelen lekkich, drobnych radosci: kawa, muzyka, zalatwione sprawy. Wieczorem poczucie satysfakcji i spokoju.",
-    "Energia utrzymywala sie przez wiekszosc dnia, sprzyjala koncentracja i motywacja. Czul sie obecny i w kontakcie ze soba.",
-    "Rano ruszylo sie sprawnie, dzien ulozyl sie zgodnie z planem. Wdzieczny za chwile zwyklej, codziennej przyjemnosci.",
+    "The day flowed calmly — plenty of energy from the morning and a good mood. A short walk and a chat with someone close lifted him further.",
+    "He felt rested after a good night, everything went smoothly. No major stress, focused and content with himself.",
+    "A successful day full of small, light joys: coffee, music, errands handled. By evening, a sense of satisfaction and calm.",
+    "Energy held through most of the day, supporting focus and motivation. He felt present and in touch with himself.",
+    "Morning moved briskly, the day unfolded as planned. Grateful for a moment of ordinary, everyday pleasure.",
 ]
 
 MID_STRESS_SUMMARIES = [
-    "Dzien przecietny, z kilkoma stresujacymi momentami, ale bez przeciazenia. Energia falowala, wieczorem odczuwalne zmeczenie.",
-    "Mieszane odczucia przez caly dzien - rano ciezko, pozniej lepiej. Udalo sie ogarnac zadania, choc kosztowalo to wysilku.",
-    "Sredni nastroj, przecietnie przespana noc. Dzien ani specjalnie dobry, ani zly - po prostu do przetrwania.",
-    "Sporo bodzcow i zadan, trudno bylo znalezc chwile dla siebie. Koncowka dnia lzejsza, ale z uczuciem niedopowiedzenia.",
-    "Na zmiane skupienie i rozproszenie, drobne irytacje przeplatane krotkimi dobrymi chwilami. Stan w granicach normy.",
+    "An average day with a few stressful moments but without overload. Energy fluctuated, noticeable fatigue by evening.",
+    "Mixed feelings all day — hard in the morning, better later. He got tasks handled, though it took effort.",
+    "Mediocre mood, mediocre sleep. A day neither especially good nor bad — just one to get through.",
+    "A lot of input and tasks, hard to find a moment for himself. The end of the day felt lighter but with a sense of things left unsaid.",
+    "Focus and distraction took turns, small irritations threaded through brief good moments. State within normal range.",
 ]
 
 HIGH_STRESS_SUMMARIES = [
-    "Ciezki dzien, duzo stresu i problem ze skupieniem. Wieczorem totalne wyczerpanie i trudnosci z odprezeniem sie.",
-    "Od rana czul sie przytloczony - napiete spotkania i wrazenie, ze wszystko go przerasta. Brakowalo energii i checi do dzialania.",
-    "Slaby sen zaostrzyl wszystko - rozdraznienie, apatia, negatywne mysli wracaly przez caly dzien. Trudno bylo znalezc cokolwiek pozytywnego.",
-    "Dzien w trybie przetrwania: zbyt wiele obowiazkow, zero czasu dla siebie. Wieczor uplynal na zamartwianiu sie i bezsennosci.",
-    "Emocjonalnie wyczerpujacy dzien, napiecie narastalo od rana. Czul, ze nie ma kontroli nad tym co sie dzieje.",
+    "A heavy day — a lot of stress and trouble focusing. Total exhaustion in the evening and difficulty unwinding.",
+    "Overwhelmed from the morning — tense meetings and the feeling that everything was too much. Lacking energy and drive.",
+    "Poor sleep made everything sharper — irritation, apathy, negative thoughts returning all day. Hard to find anything positive.",
+    "Survival mode: too many obligations, no time for himself. The evening passed in worrying and insomnia.",
+    "An emotionally draining day, tension building from the morning. He felt he had no control over what was happening.",
 ]
 
 
@@ -78,7 +78,7 @@ def _pick_summary(stress_level: float, rng: random.Random) -> str:
 
 
 def _gen_question_set(day: date, target_score: int) -> DailyQuestionSet:
-    """3 pytania + jedno opisowe streszczenie dnia, deterministycznie per data."""
+    """3 questions + one descriptive day summary, deterministic per date."""
     rng = random.Random(day.toordinal())
     questions = rng.sample(QUESTION_POOL, 3)
     stress_level = max(0.0, min(1.0, (100 - target_score) / 100))
@@ -136,9 +136,9 @@ def _gen_raw_features_for_score(target_score: int) -> RawFeatures:
 
 def _target_score(day: date, idx: int) -> int:
     score = BASELINE
-    if day.weekday() == 0:  # poniedzialek
+    if day.weekday() == 0:  # Monday
         score -= random.randint(8, 15)
-    elif day.weekday() >= 5:  # sobota / niedziela
+    elif day.weekday() >= 5:  # Saturday / Sunday
         score += random.randint(5, 10)
     score += int(random.gauss(0, 6))
     if idx > 0 and idx % 10 == 0:
@@ -147,7 +147,7 @@ def _target_score(day: date, idx: int) -> int:
 
 
 def _derive_subscores(target: int) -> dict[str, int]:
-    """Rozklada (100 - target) na 4 sub-score z szumem."""
+    """Distributes (100 - target) across 4 sub-scores with noise."""
     deficit = 100 - target
     base = [0.3, 0.3, 0.2, 0.2]
     noise = [random.gauss(0, 8) for _ in range(4)]

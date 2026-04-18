@@ -6,7 +6,7 @@ import Heatmap from "../components/Heatmap";
 import TrendChart from "../components/TrendChart";
 import TodaySummary from "../components/TodaySummary";
 import TodayAnalysisCta from "../components/TodayAnalysisCta";
-import DailyQuestions from "../components/DailyQuestions";
+import DayQuestions from "../components/DayQuestions";
 import { getTimeline } from "./api-client";
 
 function todayIso() {
@@ -29,7 +29,7 @@ export default function Home() {
       setRecords(records);
       setLoadError(null);
     } catch (err) {
-      setLoadError(err?.message || "Nie udalo sie pobrac timeline (backend offline?)");
+      setLoadError(err?.message || "Couldn't load timeline.");
     } finally {
       setLoading(false);
     }
@@ -51,42 +51,46 @@ export default function Home() {
 
   return (
     <div className="min-h-full px-4 py-6 md:px-8 md:py-8 max-w-7xl mx-auto w-full">
-      <header className="mb-8">
-        <h1 className="font-serif-display text-3xl md:text-5xl font-semibold text-[var(--foreground)] leading-tight">
-          System Analizy Stanow Psychofizycznych
-        </h1>
-        <p className="text-sm md:text-base text-[var(--muted)] mt-2">
-          Sledz codzienne wyniki i trend sub-score&apos;ow.
-        </p>
-      </header>
-
       {loadError && (
-        <div className="mb-4 brutal-panel bg-[#f7d8cf] p-3 text-sm text-[#8a3a26]">
+        <div className="mb-4 brutal-panel bg-[#f7d8cf] p-3 text-sm text-[#8a3a26] animate-fade-in">
           {loadError}
         </div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2 mb-4">
+      {!loading && !todayRecord && <TodayAnalysisCta />}
+
+      <div className="flex flex-col gap-4 mb-4">
         {loading ? (
-          <div className="card p-8 text-center text-[var(--subtle)]">
+          <div className="card p-8 text-center text-[var(--subtle)] animate-fade-in">
             Loading timeline...
           </div>
         ) : (
-          <Heatmap records={records} onDayClick={handleDayClick} />
+          <div className="animate-fade-in-up">
+            <Heatmap records={records} onDayClick={handleDayClick} />
+          </div>
         )}
 
         {!loading && records.length > 0 ? (
-          <TrendChart records={records} />
+          <div className="animate-fade-in-up anim-delay-75">
+            <TrendChart records={records} />
+          </div>
         ) : (
-          <div className="card p-8 text-center text-[var(--subtle)]">
-            {loading ? "Loading trend..." : "Brak danych do wykresu."}
+          <div className="card p-8 text-center text-[var(--subtle)] animate-fade-in">
+            {loading ? "Loading trend..." : "No data yet."}
           </div>
         )}
       </div>
 
-      <DailyQuestions />
-
-      {!loading && (todayRecord ? <TodaySummary record={todayRecord} /> : <TodayAnalysisCta />)}
+      {!loading && todayRecord && (
+        <>
+          <div className="animate-fade-in-up anim-delay-150">
+            <TodaySummary record={todayRecord} />
+          </div>
+          <div className="animate-fade-in-up anim-delay-225">
+            <DayQuestions date={todayRecord.date} />
+          </div>
+        </>
+      )}
     </div>
   );
 }

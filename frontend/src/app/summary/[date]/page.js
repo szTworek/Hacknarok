@@ -20,10 +20,10 @@ export default function SummaryPage() {
     setErrorMsg(null);
     getDay(date)
       .then((r) => {
-        if (r === null) setErrorMsg("Brak analizy dla tego dnia.");
+        if (r === null) setErrorMsg("No check-in for this day.");
         setRecord(r);
       })
-      .catch((err) => setErrorMsg(err?.message || "Nie udało się pobrać rekordu."))
+      .catch((err) => setErrorMsg(err?.message || "Couldn't load record."))
       .finally(() => setLoading(false));
   }, [date]);
 
@@ -31,36 +31,37 @@ export default function SummaryPage() {
     <div className="min-h-full px-4 py-6 md:px-8 md:py-8 max-w-5xl mx-auto w-full">
       <Link
         href="/"
-        className="inline-flex items-center gap-1 mb-5 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+        className="group inline-flex items-center gap-1 mb-5 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
       >
-        ← Wróć do dashboardu
+        <span className="link-arrow link-arrow-left">←</span>
+        <span>Back</span>
       </Link>
 
-      <header className="mb-8">
-        <p className="text-xs uppercase tracking-wide text-[var(--subtle)]">Podsumowanie</p>
+      <header className="mb-8 animate-fade-in-up">
+        <p className="text-xs uppercase tracking-wide text-[var(--subtle)]">Summary</p>
         <h1 className="font-serif-display text-3xl md:text-5xl font-semibold text-[var(--foreground)] leading-tight mt-1">
           {date}
         </h1>
       </header>
 
       {loading && (
-        <div className="card p-8 text-center text-[var(--subtle)]">
+        <div className="card p-8 text-center text-[var(--subtle)] animate-fade-in">
           Loading...
         </div>
       )}
 
       {!loading && errorMsg && (
-        <div className="card p-8 text-center">
+        <div className="card p-8 text-center animate-pop-in">
           <p className="text-sm text-[#c06450] mb-4">{errorMsg}</p>
           <Link href="/" className="btn-brutal btn-brutal-primary">
-            Wróć do dashboardu
+            <span>Back to dashboard</span>
           </Link>
         </div>
       )}
 
       {!loading && record && (
         <>
-          <div className="card p-6">
+          <div className="card p-6 animate-fade-in-up">
             <RecordDetails record={record} />
           </div>
           <DayQuestions date={date} />

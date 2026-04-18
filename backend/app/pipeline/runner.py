@@ -6,13 +6,13 @@ from . import audio_analysis, scoring, text_analysis, video_analysis
 
 logger = logging.getLogger(__name__)
 
-# Tymczasowy mock transkryptu do czasu integracji Whisper.
-# Symuluje wypowiedz uzytkownika odpowiadajacego na 3 pytania.
+# Temporary mock transcript until Whisper is integrated.
+# Simulates the user's response to the 3 questions.
 MOCK_TRANSCRIPT = (
-    "Dzisiaj czuje sie w miare ok, mam troche energii ale nie za duzo, "
-    "spalem 6 godzin i rano bylo mi ciezko wstac. "
-    "Najtrudniejsze bylo spotkanie w pracy ktore mnie wykonczylo - duzo stresujacych tematow. "
-    "Najbardziej pomoglo mi krotkie wyjscie na spacer w porze obiadowej i kawa z kolega."
+    "Today I feel more or less okay — some energy but not much, "
+    "I slept six hours and it was hard to get up in the morning. "
+    "The hardest part was a meeting at work that wore me out — lots of stressful topics. "
+    "What helped most was a short lunchtime walk and a coffee with a colleague."
 )
 
 
@@ -21,7 +21,7 @@ def _today_iso() -> str:
 
 
 def _summarize_today_answers(date: str, transcript: str) -> None:
-    """Jesli sa zapisane dzisiejsze pytania, wywolaj Gemini i uzupelnij opisowe streszczenie dnia."""
+    """If today's questions are stored, call Gemini and fill in the narrative day summary."""
     qset = questions_storage.get_by_date(date)
     if qset is None:
         return
@@ -36,15 +36,15 @@ def _summarize_today_answers(date: str, transcript: str) -> None:
 
 def run_pipeline(video_path: str, job_id: str) -> None:
     """
-    Orkiestracja analizy 1 nagrania.
+    Orchestrates analysis of one recording.
 
-    Kroki:
-      1. Update jobu na "processing".
-      2. TODO: ffmpeg extract audio + frames @ 5 FPS (nie zaimplementowane).
-      3. Uruchom mock analizy wideo / audio / tekstu.
-      4. Zagreguj surowe sygnaly -> ScoreRecord.
-      5. Zapisz do scores.json.
-      6. Oznacz job jako "done" z wynikiem.
+    Steps:
+      1. Update job to "processing".
+      2. TODO: ffmpeg extract audio + frames @ 5 FPS (not implemented).
+      3. Run mock video / audio / text analysis.
+      4. Aggregate raw signals -> ScoreRecord.
+      5. Save to scores.json.
+      6. Mark job as "done" with the result.
     """
     try:
         jobs.update_job(job_id, "processing")

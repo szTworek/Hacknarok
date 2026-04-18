@@ -31,25 +31,28 @@ export default function AnalyzePage() {
     <div className="min-h-full px-4 py-6 md:px-8 md:py-8 max-w-7xl mx-auto w-full">
       <Link
         href="/"
-        className="inline-flex items-center gap-1 mb-5 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+        className="group inline-flex items-center gap-1 mb-5 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
       >
-        ← Wróć do dashboardu
+        <span className="link-arrow link-arrow-left">←</span>
+        <span>Back</span>
       </Link>
 
-      <header className="mb-8">
+      <header className="mb-8 max-w-3xl mx-auto animate-fade-in-up">
         <h1 className="font-serif-display text-3xl md:text-5xl font-semibold text-[var(--foreground)] leading-tight">
-          Nowa analiza
+          Tell us about your day
         </h1>
         <p className="text-sm md:text-base text-[var(--muted)] mt-2">
-          Nagraj 2 min wideo. Po zakończeniu zostaniesz przeniesiony do podsumowania.
+          Record a 2-minute video. We&apos;ll take you to the summary when it&apos;s done.
         </p>
       </header>
 
-      <DailyQuestions />
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <Recorder onJobStarted={setActiveJobId} />
-        <JobStatus jobId={activeJobId} onDone={handleDone} />
+      <div className="flex flex-col gap-1 max-w-3xl mx-auto animate-fade-in-up anim-delay-75">
+          <DailyQuestions />
+        {activeJobId ? (
+          <JobStatus jobId={activeJobId} onDone={handleDone} />
+        ) : (
+          <Recorder onJobStarted={setActiveJobId} />
+        )}
       </div>
     </div>
   );

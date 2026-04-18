@@ -42,7 +42,7 @@ export default function Recorder({ onJobStarted }) {
       }
       return s;
     } catch (err) {
-      setPermissionError(err?.message || "Nie udalo sie uzyskac dostepu do kamery/mikrofonu");
+      setPermissionError(err?.message || "Couldn't access camera/mic.");
       return null;
     }
   }
@@ -116,16 +116,20 @@ export default function Recorder({ onJobStarted }) {
     <div className="card p-5 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)]">
-          Nagranie (2:00)
+          Recording (2:00)
         </h2>
         {recording && (
-          <span className="font-mono text-2xl text-[#c06450] tabular-nums">
+          <span className="font-mono text-2xl text-[#c06450] tabular-nums animate-pulse">
             {mm}:{ss}
           </span>
         )}
       </div>
 
-      <div className="aspect-video w-full overflow-hidden rounded-xl border-[3px] border-[#1f1d1a] shadow-[6px_6px_0_0_#1f1d1a] bg-[#1f1d1a]">
+      <div
+        className={`aspect-video w-full overflow-hidden rounded-xl border-[3px] border-[#1f1d1a] shadow-[6px_6px_0_0_#1f1d1a] bg-[#1f1d1a] ${
+          recording ? "animate-pulse-ring" : ""
+        }`}
+      >
         {previewUrl ? (
           <video
             src={previewUrl}

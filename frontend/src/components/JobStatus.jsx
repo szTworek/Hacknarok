@@ -52,39 +52,42 @@ export default function JobStatus({ jobId, onDone }) {
     };
   }, [jobId, onDone]);
 
-  if (!jobId) {
-    return (
-      <div className="card p-5 flex items-center justify-center text-sm text-[var(--subtle)]">
-        Nagraj wideo, zeby uruchomic analize.
-      </div>
-    );
-  }
+  if (!jobId) return null;
 
   return (
-    <div className="card p-5 flex flex-col gap-3">
+    <div className="card p-5 flex flex-col gap-3 animate-fade-in">
       <div className="flex items-center justify-between">
         <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)]">
-          Status analizy
+          Analyzing
         </h2>
         <span className="text-xs font-mono text-[var(--subtle)]">{jobId}</span>
       </div>
 
-      {errorMsg && (
-        <p className="text-sm text-[#c06450]">Blad: {errorMsg}</p>
-      )}
+      <div className="aspect-video w-full overflow-hidden rounded-xl border-[3px] border-[#1f1d1a] shadow-[6px_6px_0_0_#1f1d1a] bg-[#1f1d1a] flex flex-col items-center justify-center gap-4 px-4 text-center">
+        {status === "processing" && (
+          <>
+            <div className="h-12 w-12 animate-spin rounded-full border-4 border-[var(--border)] border-t-[var(--accent-blue)]" />
+            <span
+              key={messageIdx}
+              className="text-base md:text-lg text-[var(--surface)] animate-fade-in"
+            >
+              {ROTATING_MESSAGES[messageIdx]}
+            </span>
+          </>
+        )}
 
-      {status === "processing" && (
-        <div className="flex items-center gap-3">
-          <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--border)] border-t-[var(--accent-blue)]" />
-          <span className="text-sm text-[var(--foreground)]">
-            {ROTATING_MESSAGES[messageIdx]}
+        {status === "done" && (
+          <span className="text-base md:text-lg text-[var(--accent-green)] animate-pop-in">
+            Done — opening summary…
           </span>
-        </div>
-      )}
+        )}
 
-      {status === "done" && (
-        <p className="text-sm text-[#5fa683]">Gotowe — wynik dodany do historii.</p>
-      )}
+        {errorMsg && (
+          <span className="text-sm text-[#f0b39e] animate-fade-in">
+            Error: {errorMsg}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

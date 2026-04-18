@@ -18,15 +18,18 @@ const SERIES = [
   { key: "apathy", label: "Apathy", color: "#a997d4" },
 ];
 
+const TREND_DAYS = 14;
+
 export default function TrendChart({ records }) {
+  const recent = records.slice(-TREND_DAYS);
   return (
-    <div className="card p-5 flex flex-col h-full">
+    <div className="card p-5">
       <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)] mb-4">
-        Trend sub-score&apos;ow
+        Sub-scores · last {TREND_DAYS} days
       </h2>
-      <div className="flex-1 min-h-64 w-full">
+      <div className="h-80 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={records} margin={{ left: -10, right: 10, top: 10, bottom: 0 }}>
+          <LineChart data={recent} margin={{ left: -10, right: 10, top: 10, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5d9b3" />
             <XAxis
               dataKey="date"

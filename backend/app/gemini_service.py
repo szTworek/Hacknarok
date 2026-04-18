@@ -1,4 +1,4 @@
-"""Integracja z Gemini do generowania pytan i streszczania dnia."""
+"""Gemini integration for generating questions and summarizing the user's day."""
 
 import json
 import logging
@@ -10,29 +10,29 @@ logger = logging.getLogger(__name__)
 
 _MODEL_NAME = "gemini-2.5-flash"
 _FALLBACK_QUESTIONS = [
-    "Jak oceniasz swoj dzisiejszy poziom energii?",
-    "Co bylo dzis dla ciebie najtrudniejsze?",
-    "Za co mozesz byc dzis wdzieczny?",
+    "How would you rate your energy level today?",
+    "What was the hardest part of your day?",
+    "What can you be grateful for today?",
 ]
-_FALLBACK_DAY_SUMMARY = "brak opisu dnia"
+_FALLBACK_DAY_SUMMARY = "no day description"
 
 
 def _get_model():
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        logger.warning("[gemini] brak GEMINI_API_KEY w env")
+        logger.warning("[gemini] no GEMINI_API_KEY in env")
         return None
     try:
         import google.generativeai as genai
     except ImportError:
-        logger.warning("[gemini] brak pakietu google-generativeai")
+        logger.warning("[gemini] google-generativeai package missing")
         return None
     genai.configure(api_key=api_key)
     return genai.GenerativeModel(_MODEL_NAME)
 
 
 def _extract_json_array(text: str) -> Optional[list]:
-    """Wyciaga JSON array ze zwroconego tekstu (Gemini czasem owija w markdown)."""
+    """Extract a JSON array from the returned text (Gemini sometimes wraps in markdown)."""
     if not text:
         return None
     match = re.search(r"\[.*\]", text, re.DOTALL)
@@ -45,48 +45,48 @@ def _extract_json_array(text: str) -> Optional[list]:
 
 
 def _format_history(history: list[dict]) -> str:
-    """history: lista dict z kluczami date, daily_score, fatigue, stress, cognitive_load, apathy,
-    questions (opcj.), answer_summary (opcj.)."""
+    """history: list of dicts with keys date, daily_score, fatigue, stress, cognitive_load, apathy,
+    questions (optional), answer_summary (optional)."""
     if not history:
-        return "(brak danych historycznych)"
+        return "(no historical data)"
     lines = []
     for day in history:
         line = (
             f"- {day['date']}: score={day.get('daily_score')}, "
-            f"zmeczenie={day.get('fatigue')}, stres={day.get('stress')}, "
-            f"obciazenie={day.get('cognitive_load')}, apatia={day.get('apathy')}"
+            f"fatigue={day.get('fatigue')}, stress={day.get('stress')}, "
+            f"cognitive_load={day.get('cognitive_load')}, apathy={day.get('apathy')}"
         )
         questions = day.get("questions") or []
         summary = day.get("answer_summary")
         if questions:
-            line += "\n  pytania tego dnia:"
+            line += "\n  questions that day:"
             for q in questions:
                 line += f"\n    * {q}"
         if summary:
-            line += f"\n  streszczenie dnia: {summary}"
+            line += f"\n  day summary: {summary}"
         lines.append(line)
     return "\n".join(lines)
 
 
 def generate_questions(history: list[dict]) -> list[str]:
-    """Zwraca 3 pytania po polsku. history to ostatnie kilka dni."""
+    """Returns 3 questions in English. history is the last few days."""
     model = _get_model()
     if model is None:
         return _FALLBACK_QUESTIONS[:]
 
     prompt = (
-        "Jestes asystentem wellbeing, ktory pomaga uzytkownikowi zrozumiec swoj stan psychofizyczny.\n"
-        "Uzytkownik codziennie nagrywa krotkie wideo odpowiadajac na 3 pytania.\n"
-        "Na podstawie danych z ostatnich dni zaproponuj 3 NOWE pytania na dzis.\n\n"
-        "Wymagania:\n"
-        "- Pytania po polsku, jezyk cieply, naturalny, nie kliniczny.\n"
-        "- Nie powtarzaj doslownie pytan z historii.\n"
-        "- Dostosuj do trendow (np. rosnacy stres -> pytaj o zrodla stresu i strategie radzenia sobie).\n"
-        "- Pytania otwarte, zachecajace do refleksji - nie tak/nie.\n"
-        "- Krotkie, 1 zdanie kazde.\n\n"
-        f"Dane z ostatnich dni:\n{_format_history(history)}\n\n"
-        "Odpowiedz WYLACZNIE w formacie JSON array z dokladnie 3 stringami, np.:\n"
-        '["Pytanie 1?", "Pytanie 2?", "Pytanie 3?"]'
+        "You are a wellbeing assistant helping a user understand their mental and physical state.\n"
+        "Every day the user records a short video answering 3 questions.\n"
+        "Based on data from recent days, propose 3 NEW questions for today.\n\n"
+        "Requirements:\n"
+        "- Questions in English, warm and natural tone, not clinical.\n"
+        "- Do not repeat questions from the history verbatim.\n"
+        "- Adapt to trends (e.g. rising stress -> ask about stress sources and coping strategies).\n"
+        "- Open-ended questions that invite reflection — no yes/no.\n"
+        "- Short, one sentence each.\n\n"
+        f"Recent days:\n{_format_history(history)}\n\n"
+        "Respond ONLY with a JSON array containing exactly 3 strings, e.g.:\n"
+        '["Question 1?", "Question 2?", "Question 3?"]'
     )
 
     try:
@@ -97,7 +97,7 @@ def generate_questions(history: list[dict]) -> list[str]:
         parsed = _extract_json_array(resp.text)
         if parsed and len(parsed) >= 3 and all(isinstance(q, str) for q in parsed[:3]):
             return [q.strip() for q in parsed[:3]]
-        logger.warning("[gemini] generate_questions: niepoprawna odpowiedz: %r", resp.text)
+        logger.warning("[gemini] generate_questions: invalid response: %r", resp.text)
     except Exception:  # noqa: BLE001
         logger.exception("[gemini] generate_questions failed")
 
@@ -105,9 +105,9 @@ def generate_questions(history: list[dict]) -> list[str]:
 
 
 def summarize_day(questions: list[str], transcript: str) -> str:
-    """Na podstawie 3 pytan i transkryptu wypowiedzi uzytkownika zwraca
-    JEDNO opisowe, narracyjne streszczenie dnia (2-3 zdania, po polsku).
-    Nie odpowiada na pytania punkt po punkcie - maluje ogolny obraz dnia.
+    """Given 3 questions and a transcript of the user's response, return ONE
+    descriptive, narrative summary of the day (2-3 sentences, in English).
+    Do not answer the questions point by point — paint an overall picture of the day.
     """
     if not transcript or not transcript.strip():
         return _FALLBACK_DAY_SUMMARY
@@ -118,14 +118,14 @@ def summarize_day(questions: list[str], transcript: str) -> str:
 
     numbered_qs = "\n".join(f"- {q}" for q in questions)
     prompt = (
-        "Ponizej sa pytania zadane uzytkownikowi oraz transkrypt jego wypowiedzi.\n"
-        "Napisz JEDNO opisowe, narracyjne streszczenie jego dnia po polsku (2-3 zdania).\n"
-        "Nie odpowiadaj na pytania punkt po punkcie i nie cytuj pytan. "
-        "Skup sie na ogolnym obrazie dnia: nastroj, energia, co dzialo sie wazne, jak sie czul.\n"
-        "Pisz w 3. osobie, neutralnym tonem.\n\n"
-        f"Pytania (kontekst, o co byl pytany):\n{numbered_qs}\n\n"
-        f"Transkrypt:\n{transcript}\n\n"
-        "Zwroc sam tekst streszczenia, bez cudzyslowow, bez formatowania, bez prefiksow."
+        "Below are the questions asked to the user and a transcript of their response.\n"
+        "Write ONE descriptive, narrative summary of their day in English (2-3 sentences).\n"
+        "Do not answer the questions point by point and do not quote the questions. "
+        "Focus on the overall picture of the day: mood, energy, what mattered, how they felt.\n"
+        "Write in the third person, in a neutral tone.\n\n"
+        f"Questions (context, what they were asked about):\n{numbered_qs}\n\n"
+        f"Transcript:\n{transcript}\n\n"
+        "Return the summary text only, no quotes, no formatting, no prefixes."
     )
 
     try:
@@ -136,7 +136,7 @@ def summarize_day(questions: list[str], transcript: str) -> str:
         text = (resp.text or "").strip().strip('"').strip()
         if text:
             return text
-        logger.warning("[gemini] summarize_day: pusta odpowiedz")
+        logger.warning("[gemini] summarize_day: empty response")
     except Exception:  # noqa: BLE001
         logger.exception("[gemini] summarize_day failed")
 

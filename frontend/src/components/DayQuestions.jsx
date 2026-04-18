@@ -18,7 +18,7 @@ export default function DayQuestions({ date }) {
         if (!cancelled) setQset(data);
       })
       .catch((e) => {
-        if (!cancelled) setErrorMsg(e?.message || "nie udało się pobrać pytań");
+        if (!cancelled) setErrorMsg(e?.message || "couldn't load questions");
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -31,7 +31,7 @@ export default function DayQuestions({ date }) {
   if (loading) {
     return (
       <div className="card p-5 mt-4">
-        <p className="text-sm text-[var(--subtle)]">Ładowanie pytań…</p>
+        <p className="text-sm text-[var(--subtle)]">Loading questions…</p>
       </div>
     );
   }
@@ -39,7 +39,7 @@ export default function DayQuestions({ date }) {
   if (errorMsg) {
     return (
       <div className="card p-5 mt-4">
-        <p className="text-sm text-[#c06450]">Błąd: {errorMsg}</p>
+        <p className="text-sm text-[#c06450]">Error: {errorMsg}</p>
       </div>
     );
   }
@@ -47,31 +47,37 @@ export default function DayQuestions({ date }) {
   if (!qset) {
     return (
       <div className="card p-5 mt-4">
-        <p className="text-xs uppercase tracking-wide text-[var(--subtle)] mb-1">Pytania dnia</p>
-        <p className="text-sm text-[var(--subtle)]">Brak pytań dla tego dnia.</p>
+        <p className="text-xs uppercase tracking-wide text-[var(--subtle)] mb-1">Questions</p>
+        <p className="text-sm text-[var(--subtle)]">No questions.</p>
       </div>
     );
   }
 
   return (
-    <div className="card p-6 mt-4">
-      <p className="text-xs uppercase tracking-wide text-[var(--subtle)] mb-3">Pytania dnia</p>
+    <div className="card p-6 mt-4 animate-fade-in-up">
+      <p className="text-xs uppercase tracking-wide text-[var(--subtle)] mb-3">Questions</p>
       <ol className="list-decimal list-inside space-y-2 text-sm md:text-base text-[var(--foreground)] marker:text-[var(--muted)] mb-5">
         {qset.questions.map((q, i) => (
-          <li key={i}>{q}</li>
+          <li
+            key={i}
+            className="animate-fade-in-up"
+            style={{ animationDelay: `${i * 60}ms` }}
+          >
+            {q}
+          </li>
         ))}
       </ol>
 
       <p className="text-xs uppercase tracking-wide text-[var(--subtle)] mb-2">
-        Streszczenie odpowiedzi
+        Summary
       </p>
       {qset.answer_summary ? (
-        <p className="text-sm md:text-base text-[var(--foreground)] leading-relaxed">
+        <p className="text-sm md:text-base text-[var(--foreground)] leading-relaxed animate-fade-in">
           {qset.answer_summary}
         </p>
       ) : (
         <p className="text-sm text-[var(--subtle)] italic">
-          Brak odpowiedzi — nagraj wideo, żeby wygenerować podsumowanie.
+          No answer yet — record a video to generate a summary.
         </p>
       )}
     </div>
