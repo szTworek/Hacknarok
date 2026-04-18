@@ -44,5 +44,3 @@ backend/uv.lock
 
 *.json
 *.task
-*.pt 
-*.pth
