@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Frontend — Psychophysical State Analysis Dashboard
 
-## Getting Started
+Next.js 16 + React 19 + TailwindCSS v4 (czysty JavaScript, App Router).
 
-First, run the development server:
+## Setup
+
+```bash
+cd frontend
+npm install
+```
+
+## Run
+
+**Najpierw uruchom backend** (patrz [../backend/README.md](../backend/README.md)) na porcie 8000.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Dashboard: `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Jeśli backend działa na innym hoście, ustaw w `.env.local`:
+```
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Komponenty
 
-## Learn More
+- `src/components/Recorder.jsx` — MediaRecorder + timer 2:00 + upload.
+- `src/components/JobStatus.jsx` — polling `/api/status/{job_id}` co 2s.
+- `src/components/Heatmap.jsx` — `react-calendar-heatmap`, 60 dni, drill-down onClick.
+- `src/components/TrendChart.jsx` — Recharts line chart (4 sub-score w czasie).
+- `src/components/DayDetail.jsx` — slide-in panel z breakdownem dnia.
 
-To learn more about Next.js, take a look at the following resources:
+## Known Mocks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Frontend NIE ma mocków. Mocki są po stronie backendu — zobacz [backend/README.md](../backend/README.md#known-mocks). Frontend konsumuje prawdziwe API — gdy backend dostanie prawdziwe modele, frontend nie wymaga zmian.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Struktura
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── layout.js
+│   ├── page.js                 dashboard layout
+│   ├── api-client.js           fetch wrappery na backend
+│   └── globals.css             dark theme + heatmap overrides
+├── components/
+│   ├── Recorder.jsx
+│   ├── JobStatus.jsx
+│   ├── Heatmap.jsx
+│   ├── TrendChart.jsx
+│   └── DayDetail.jsx
+└── lib/
+    └── types.js                JSDoc typedefs (mirror Pydantic)
+```
