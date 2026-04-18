@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eef8f0;
-  --foreground: #102418;
+  --background: #d4cfc4;
+  --foreground: #1a1a1a;
+  --cream: #f5f1e8;
+  --beige: #e8dcc8;
+  --yellow: #f4d03f;
+  --blue: #a8d5e2;
+  --pink: #f4c2c2;
+  --mint: #b8e6d5;
 }
 
 @theme inline {
@@ -19,56 +25,64 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 197, 94, 0.22);
-  color: #0f172a;
+  background: rgba(244, 208, 63, 0.3);
+  color: #1a1a1a;
 }
 
-/* ---------- react-calendar-heatmap overrides ---------- */
-.react-calendar-heatmap text {
-  fill: #4b5563;
-  font-size: 9px;
-  font-weight: 600;
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.react-calendar-heatmap rect {
-  rx: 5;
-  ry: 5;
-  cursor: pointer;
-  stroke: rgba(15, 23, 42, 0.05);
-  stroke-width: 1px;
-  transition:
-    transform 0.18s ease,
-    fill 0.18s ease,
-    stroke 0.18s ease,
-    filter 0.18s ease;
+::-webkit-scrollbar-track {
+  background: #e8dcc8;
+  border-radius: 4px;
 }
 
-.react-calendar-heatmap rect:hover {
-  stroke: #166534;
-  stroke-width: 1.5px;
-  transform: scale(1.06);
-  filter: drop-shadow(0 2px 6px rgba(22, 101, 52, 0.18));
+::-webkit-scrollbar-thumb {
+  background: #a89f8f;
+  border-radius: 4px;
 }
 
-.react-calendar-heatmap .heat-empty {
-  fill: #dcefe0;
-}
-.react-calendar-heatmap .heat-low {
-  fill: #86efac;
-}
-.react-calendar-heatmap .heat-mid {
-  fill: #4ade80;
-}
-.react-calendar-heatmap .heat-high {
-  fill: #16a34a;
-}
-.react-calendar-heatmap .heat-peak {
-  fill: #166534;
+::-webkit-scrollbar-thumb:hover {
+  background: #8a8070;
 }
 
-.react-calendar-heatmap .color-scale-1,
-.react-calendar-heatmap .color-scale-2,
-.react-calendar-heatmap .color-scale-3,
-.react-calendar-heatmap .color-scale-4 {
-  fill: inherit;
+/* Chart styles */
+.chart-line {
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+
+.chart-grid {
+  stroke: #e0d5c0;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+/* Progress bar animations */
+@keyframes progress-fill {
+  from {
+    width: 0%;
+  }
+}
+
+.progress-bar {
+  animation: progress-fill 1s ease-out;
+}
+
+/* Circular progress */
+@keyframes circle-progress {
+  from {
+    stroke-dashoffset: 440;
+  }
+}
+
+.circle-progress {
+  animation: circle-progress 1.5s ease-out;
+}
+
+ 

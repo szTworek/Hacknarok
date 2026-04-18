@@ -132,4 +132,4 @@ export default function Heatmap({ records, onDayClick }) {
   );
 }
 
-// Made with Bob
+ 

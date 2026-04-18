@@ -12,19 +12,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Moodlyse",
-  description: "Moodlyse — dashboard codziennej analizy samopoczucia i trendów psychofizycznych.",
+  title: "Wellnessity - Healthcare for Wellness and Productivity",
+  description: "Manage your health and productivity with ease with our easy-to-use platform.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="pl"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[radial-gradient(circle_at_top,_rgba(134,239,172,0.45),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(187,247,208,0.55),_transparent_28%),linear-gradient(180deg,_#f7fdf8_0%,_#eff9f1_45%,_#e8f5ea_100%)] text-slate-900">
+      <body className="min-h-full bg-[#d4cfc4] text-slate-900">
         {children}
       </body>
     </html>
   );
 }
+
+ 
