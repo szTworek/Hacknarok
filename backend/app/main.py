@@ -1,11 +1,20 @@
 from datetime import datetime
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import jobs, storage
-from .models import AnalyzeResponse, JobStatus, ScoreRecord, TimelineResponse
+load_dotenv()
+
+from . import gemini_service, jobs, questions_storage, storage
+from .models import (
+    AnalyzeResponse,
+    DailyQuestionSet,
+    JobStatus,
+    ScoreRecord,
+    TimelineResponse,
+)
 from .pipeline.runner import run_pipeline
 
 RECORDINGS_DIR = Path("./recordings")
@@ -65,3 +74,52 @@ def get_day(date: str) -> ScoreRecord:
     if record is None:
         raise HTTPException(status_code=404, detail=f"no record for {date}")
     return record
+
+
+def _build_history(before_date: str, days: int = 2) -> list[dict]:
+    scores = {r.date: r for r in storage.load_records()}
+    qsets = {r.date: r for r in questions_storage.load_all()}
+    all_dates = sorted(
+        {d for d in scores if d < before_date}
+        | {d for d in qsets if d < before_date}
+    )
+    recent = all_dates[-days:]
+    history: list[dict] = []
+    for d in recent:
+        s = scores.get(d)
+        q = qsets.get(d)
+        history.append(
+            {
+                "date": d,
+                "daily_score": s.daily_score if s else None,
+                "fatigue": s.fatigue if s else None,
+                "stress": s.stress if s else None,
+                "cognitive_load": s.cognitive_load if s else None,
+                "apathy": s.apathy if s else None,
+                "questions": q.questions if q else [],
+                "answer_summary": q.answer_summary if q else None,
+            }
+        )
+    return history
+
+
+@app.get("/api/questions/today", response_model=DailyQuestionSet)
+def questions_today() -> DailyQuestionSet:
+    today = datetime.now().strftime("%Y-%m-%d")
+    cached = questions_storage.get_by_date(today)
+    if cached is not None:
+        return cached
+
+    history = _build_history(before_date=today, days=2)
+    questions = gemini_service.generate_questions(history)
+    qset = DailyQuestionSet(date=today, questions=questions)
+    questions_storage.upsert(qset)
+    return qset
+
+
+@app.get("/api/questions/{date}", response_model=DailyQuestionSet)
+def questions_by_date(date: str) -> DailyQuestionSet:
+    qset = questions_storage.get_by_date(date)
+    if qset is None:
+        raise HTTPException(status_code=404, detail=f"no questions for {date}")
+    return qset

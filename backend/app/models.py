@@ -46,3 +46,9 @@ class AnalyzeResponse(BaseModel):
 
 class TimelineResponse(BaseModel):
     records: list[ScoreRecord]
+
+
+class DailyQuestionSet(BaseModel):
+    date: str = Field(..., description="ISO date YYYY-MM-DD")
+    questions: list[str]  # zawsze 3
+    answer_summary: Optional[str] = None  # opisowe streszczenie calego dnia

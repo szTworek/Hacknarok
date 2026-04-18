@@ -7,6 +7,7 @@ colorama==0.4.6
 dnspython==2.8.0
 email-validator==2.3.0
 fastapi==0.136.0
+google-generativeai==0.8.3
 fastapi-cli==0.0.24
 fastapi-cloud-cli==0.17.0
 fastar==0.11.0
