@@ -20,9 +20,9 @@ const SERIES = [
 
 export default function TrendChart({ records }) {
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
+    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-col h-full">
       <h2 className="text-lg font-semibold text-zinc-100 mb-3">Trend sub-score'ow</h2>
-      <div className="h-64 w-full">
+      <div className="flex-1 min-h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={records} margin={{ left: -10, right: 10, top: 10, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />

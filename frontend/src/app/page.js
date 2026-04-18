@@ -1,20 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Recorder from "../components/Recorder";
-import JobStatus from "../components/JobStatus";
+import { useRouter } from "next/navigation";
 import Heatmap from "../components/Heatmap";
 import TrendChart from "../components/TrendChart";
-import DayDetail from "../components/DayDetail";
+import TodaySummary from "../components/TodaySummary";
+import TodayAnalysisCta from "../components/TodayAnalysisCta";
 import { getTimeline } from "./api-client";
 
+function todayIso() {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 export default function Home() {
+  const router = useRouter();
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
-  const [activeJobId, setActiveJobId] = useState(null);
-  const [selectedDate, setSelectedDate] = useState(null);
-  const [highlightDate, setHighlightDate] = useState(null);
 
   const refetchTimeline = useCallback(async () => {
     try {
@@ -32,17 +38,15 @@ export default function Home() {
     refetchTimeline();
   }, [refetchTimeline]);
 
-  const handleDone = useCallback(
-    async (record) => {
-      await refetchTimeline();
-      if (record?.date) {
-        setHighlightDate(record.date);
-        setTimeout(() => setHighlightDate(null), 3500);
-      }
-      setActiveJobId(null);
+  const handleDayClick = useCallback(
+    (date) => {
+      router.push(`/summary/${date}`);
     },
-    [refetchTimeline]
+    [router]
   );
+
+  const today = todayIso();
+  const todayRecord = records.find((r) => r.date === today);
 
   return (
     <div className="min-h-full px-4 py-6 md:px-8 md:py-8 max-w-7xl mx-auto w-full">
@@ -51,7 +55,7 @@ export default function Home() {
           System Analizy Stanow Psychofizycznych
         </h1>
         <p className="text-sm text-zinc-400 mt-1">
-          Nagraj 2 min wideo, sledz codzienne wyniki i trend sub-score'ow.
+          Sledz codzienne wyniki i trend sub-score&apos;ow.
         </p>
       </header>
 
@@ -62,34 +66,24 @@ export default function Home() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2 mb-4">
-        <Recorder onJobStarted={setActiveJobId} />
-        <JobStatus jobId={activeJobId} onDone={handleDone} />
-      </div>
-
-      <div className="mb-4">
         {loading ? (
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-500">
             Loading timeline...
           </div>
         ) : (
-          <Heatmap
-            records={records}
-            onDayClick={setSelectedDate}
-            highlightDate={highlightDate}
-          />
+          <Heatmap records={records} onDayClick={handleDayClick} />
+        )}
+
+        {!loading && records.length > 0 ? (
+          <TrendChart records={records} />
+        ) : (
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-8 text-center text-zinc-500">
+            {loading ? "Loading trend..." : "Brak danych do wykresu."}
+          </div>
         )}
       </div>
 
-      <div className="mb-4">
-        {!loading && records.length > 0 && <TrendChart records={records} />}
-      </div>
-
-      {selectedDate && (
-        <DayDetail
-          date={selectedDate}
-          onClose={() => setSelectedDate(null)}
-        />
-      )}
+      {!loading && (todayRecord ? <TodaySummary record={todayRecord} /> : <TodayAnalysisCta />)}
     </div>
   );
 }

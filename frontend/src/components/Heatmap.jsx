@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import CalendarHeatmap from "react-calendar-heatmap";
 import { Tooltip } from "react-tooltip";
 import "react-calendar-heatmap/dist/styles.css";
@@ -12,16 +12,7 @@ function classForScore(score) {
   return "heat-green";
 }
 
-export default function Heatmap({ records, onDayClick, highlightDate }) {
-  const [pulsing, setPulsing] = useState(null);
-
-  useEffect(() => {
-    if (!highlightDate) return;
-    setPulsing(highlightDate);
-    const t = setTimeout(() => setPulsing(null), 3000);
-    return () => clearTimeout(t);
-  }, [highlightDate]);
-
+export default function Heatmap({ records, onDayClick }) {
   const values = useMemo(
     () =>
       records.map((r) => ({
@@ -53,8 +44,7 @@ export default function Heatmap({ records, onDayClick, highlightDate }) {
         showWeekdayLabels
         classForValue={(v) => {
           if (!v) return "heat-empty";
-          const base = classForScore(v.score);
-          return pulsing && v.date === pulsing ? `${base} heat-pulse` : base;
+          return classForScore(v.score);
         }}
         tooltipDataAttrs={(v) => {
           if (!v || !v.date) return { "data-tooltip-id": "heatmap-tip" };

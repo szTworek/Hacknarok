@@ -30,7 +30,9 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 - `src/components/JobStatus.jsx` — polling `/api/status/{job_id}` co 2s.
 - `src/components/Heatmap.jsx` — `react-calendar-heatmap`, 60 dni, drill-down onClick.
 - `src/components/TrendChart.jsx` — Recharts line chart (4 sub-score w czasie).
-- `src/components/DayDetail.jsx` — slide-in panel z breakdownem dnia.
+- `src/components/TodaySummary.jsx` — inline pełne podsumowanie dzisiejszej analizy.
+- `src/components/TodayAnalysisCta.jsx` — karta CTA gdy dzisiejsza analiza nie została jeszcze wykonana.
+- `src/components/scoreDisplay.jsx` — współdzielone helpery (ProgressBar, Field, RecordDetails).
 
 ## Known Mocks
 
@@ -42,7 +44,9 @@ Frontend NIE ma mocków. Mocki są po stronie backendu — zobacz [backend/READM
 src/
 ├── app/
 │   ├── layout.js
-│   ├── page.js                 dashboard layout
+│   ├── page.js                 dashboard (heatmap + chart + today summary/CTA)
+│   ├── analyze/page.js         dedykowana strona nagrywania + analizy
+│   ├── summary/[date]/page.js  dedykowana strona podsumowania dla daty
 │   ├── api-client.js           fetch wrappery na backend
 │   └── globals.css             dark theme + heatmap overrides
 ├── components/
@@ -50,7 +54,9 @@ src/
 │   ├── JobStatus.jsx
 │   ├── Heatmap.jsx
 │   ├── TrendChart.jsx
-│   └── DayDetail.jsx
+│   ├── TodaySummary.jsx
+│   ├── TodayAnalysisCta.jsx
+│   └── scoreDisplay.jsx
 └── lib/
     └── types.js                JSDoc typedefs (mirror Pydantic)
 ```
