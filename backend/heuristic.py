@@ -57,13 +57,20 @@ ear_mean = safe_mean(ear_values)
 ear_std = np.std(ear_values) if len(ear_values) > 0 else 0
 
 # =========================
-# EMOTIONS
+# EMOTIONS (8-class model)
 # =========================
-emotion_counts = {
-    "happy": emotions.count("happy"),
-    "neutral": emotions.count("neutral"),
-    "anger": emotions.count("anger"),
-}
+emotion_labels = [
+    "anger",
+    "contempt",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+]
+
+emotion_counts = {e: emotions.count(e) for e in emotion_labels}
 total_emotions = sum(emotion_counts.values()) + 1e-6
 
 # =========================
@@ -125,8 +132,21 @@ traits = {
     "Energy": arousal_mean,
     "Engagement": min(speech_mean / 150, 1),
     "Focus": focus_score,
-    "Emotional Stability": 1 - (emotion_counts["anger"] / total_emotions),
-    "Expressiveness": emotion_counts["happy"] / total_emotions,
+
+    # improved emotional stability (negative emotions aggregated)
+    "Emotional Stability": 1 - (
+        (emotion_counts["anger"] +
+         emotion_counts["fear"] +
+         emotion_counts["disgust"] +
+         emotion_counts["sad"]) / total_emotions
+    ),
+
+    # improved expressiveness
+    "Expressiveness": (
+        emotion_counts["happy"] +
+        emotion_counts["surprise"]
+    ) / total_emotions,
+
     "Fatigue": fatigue_score
 }
 
