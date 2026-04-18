@@ -36,3 +36,8 @@ Thumbs.db
 
 data/
 recordings/
+
+# uv 
+backend/.python-version
+backend/pyproject.toml
+backend/uv.lock
