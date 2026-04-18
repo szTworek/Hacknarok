@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  --background: #eef8f0;
+  --foreground: #102418;
 }
 
 @theme inline {
@@ -18,33 +18,57 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+::selection {
+  background: rgba(34, 197, 94, 0.22);
+  color: #0f172a;
+}
+
 /* ---------- react-calendar-heatmap overrides ---------- */
 .react-calendar-heatmap text {
-  fill: #71717a;
-  font-size: 8px;
+  fill: #4b5563;
+  font-size: 9px;
+  font-weight: 600;
 }
 
 .react-calendar-heatmap rect {
-  rx: 2;
-  ry: 2;
+  rx: 5;
+  ry: 5;
   cursor: pointer;
-  transition: transform 0.15s ease;
+  stroke: rgba(15, 23, 42, 0.05);
+  stroke-width: 1px;
+  transition:
+    transform 0.18s ease,
+    fill 0.18s ease,
+    stroke 0.18s ease,
+    filter 0.18s ease;
 }
 
 .react-calendar-heatmap rect:hover {
-  stroke: #fafafa;
-  stroke-width: 1px;
+  stroke: #166534;
+  stroke-width: 1.5px;
+  transform: scale(1.06);
+  filter: drop-shadow(0 2px 6px rgba(22, 101, 52, 0.18));
 }
 
 .react-calendar-heatmap .heat-empty {
-  fill: #27272a;
+  fill: #dcefe0;
 }
-.react-calendar-heatmap .heat-red {
-  fill: #dc2626;
+.react-calendar-heatmap .heat-low {
+  fill: #86efac;
 }
-.react-calendar-heatmap .heat-yellow {
-  fill: #eab308;
+.react-calendar-heatmap .heat-mid {
+  fill: #4ade80;
 }
-.react-calendar-heatmap .heat-green {
-  fill: #10b981;
+.react-calendar-heatmap .heat-high {
+  fill: #16a34a;
+}
+.react-calendar-heatmap .heat-peak {
+  fill: #166534;
+}
+
+.react-calendar-heatmap .color-scale-1,
+.react-calendar-heatmap .color-scale-2,
+.react-calendar-heatmap .color-scale-3,
+.react-calendar-heatmap .color-scale-4 {
+  fill: inherit;
 }
