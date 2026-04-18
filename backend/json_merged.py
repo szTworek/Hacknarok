@@ -209,8 +209,13 @@ class VisionThread(Thread):
                     det = pred[0]
                     det[:, :4] = scale_coords(yolo_img.shape[2:], det[:, :4], frame.shape).round()
                     face_crops = []
+                    H, W = frame.shape[:2]
                     for *xyxy, conf, cls in reversed(det):
                         x1, y1, x2, y2 = map(int, [xyxy[0], xyxy[1], xyxy[2], xyxy[3]])
+                        x1, y1 = max(0, x1), max(0, y1)
+                        x2, y2 = min(W, x2), min(H, y2)
+                        if x2 - x1 < 2 or y2 - y1 < 2:
+                            continue
                         face_crops.append(frame[y1:y2, x1:x2])
                     if face_crops:
                         emos = detect_emotion(face_crops, False)
