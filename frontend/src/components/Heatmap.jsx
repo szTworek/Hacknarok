@@ -28,22 +28,16 @@ export default function Heatmap({ records, onDayClick }) {
 
   return (
     <div className="card p-5">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)]">
-          Daily Score (ostatnie 60 dni)
-        </h2>
-        <div className="flex items-center gap-3 text-xs text-[var(--muted)]">
-          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-[#e8907d]" /> &lt;50</span>
-          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-[#f4c842]" /> 50–70</span>
-          <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-sm bg-[#8fcaa8]" /> &gt;70</span>
-        </div>
-      </div>
+      <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)] mb-4">
+        Daily Score (ostatnie 60 dni)
+      </h2>
 
       <CalendarHeatmap
         startDate={startDate}
         endDate={today}
         values={values}
         showWeekdayLabels
+        gutterSize={4}
         classForValue={(v) => {
           if (!v) return "heat-empty";
           return classForScore(v.score);
@@ -60,6 +54,18 @@ export default function Heatmap({ records, onDayClick }) {
         }}
       />
       <Tooltip id="heatmap-tip" />
+
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide">
+        <span className="brutal-panel-sm bg-[#e8907d] px-3 py-1.5 text-[var(--ink)]">
+          Niski &lt;50
+        </span>
+        <span className="brutal-panel-sm bg-[#f4c842] px-3 py-1.5 text-[var(--ink)]">
+          Średni 50–70
+        </span>
+        <span className="brutal-panel-sm bg-[#8fcaa8] px-3 py-1.5 text-[var(--ink)]">
+          Wysoki &gt;70
+        </span>
+      </div>
     </div>
   );
 }

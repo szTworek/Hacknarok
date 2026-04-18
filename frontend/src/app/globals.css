@@ -15,6 +15,9 @@
   --accent-blue: #a6c4db;
   --accent-lavender: #b5a7d4;
   --danger: #d17a66;
+  --ink: #1f1d1a;
+  --shadow-brutal: 6px 6px 0 0 var(--ink);
+  --shadow-brutal-sm: 4px 4px 0 0 var(--ink);
 }
 
 @theme inline {
@@ -48,15 +51,108 @@ body {
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 1.25rem;
-  box-shadow: 0 1px 2px rgba(31, 29, 26, 0.04);
+  border: 3px solid var(--ink);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-brutal);
 }
 
 .card-muted {
   background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 1.25rem;
+  border: 3px solid var(--ink);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-brutal);
+}
+
+.brutal-panel {
+  border: 3px solid var(--ink);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-brutal);
+}
+
+.brutal-panel-sm {
+  border: 3px solid var(--ink);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+.btn-brutal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--ink);
+  border-radius: 0.75rem;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ink);
+  box-shadow: var(--shadow-brutal-sm);
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-brutal:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+.btn-brutal:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 var(--ink);
+}
+
+.btn-brutal:disabled,
+.btn-brutal[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-brutal:disabled:hover,
+.btn-brutal[aria-disabled="true"]:hover {
+  transform: none;
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+.btn-brutal-primary {
+  background: var(--accent-yellow);
+}
+.btn-brutal-primary:hover {
+  background: var(--accent-yellow-hover);
+}
+
+.btn-brutal-secondary {
+  background: var(--accent-blue);
+}
+.btn-brutal-secondary:hover {
+  background: #91b4cf;
+}
+
+.btn-brutal-outline {
+  background: var(--surface-muted);
+}
+.btn-brutal-outline:hover {
+  background: var(--accent-yellow);
+}
+
+.btn-brutal-danger {
+  background: #e8907d;
+  color: #ffffff;
+}
+.btn-brutal-danger:hover {
+  background: var(--danger);
+}
+
+.btn-brutal-sm {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.btn-brutal-lg {
+  padding: 0.625rem 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 /* ---------- react-calendar-heatmap overrides ---------- */
@@ -66,15 +162,16 @@ body {
 }
 
 .react-calendar-heatmap rect {
-  rx: 3;
-  ry: 3;
+  rx: 0;
+  ry: 0;
   cursor: pointer;
+  stroke: none;
   transition: transform 0.15s ease;
 }
 
 .react-calendar-heatmap rect:hover {
-  stroke: #1f1d1a;
-  stroke-width: 1px;
+  stroke: var(--ink);
+  stroke-width: 2px;
 }
 
 .react-calendar-heatmap .heat-empty {

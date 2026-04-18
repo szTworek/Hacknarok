@@ -61,7 +61,7 @@ export default function Home() {
       </header>
 
       {loadError && (
-        <div className="mb-4 rounded-2xl border border-[var(--danger)]/40 bg-[#f7d8cf] p-3 text-sm text-[#8a3a26]">
+        <div className="mb-4 brutal-panel bg-[#f7d8cf] p-3 text-sm text-[#8a3a26]">
           {loadError}
         </div>
       )}

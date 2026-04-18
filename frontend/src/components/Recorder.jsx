@@ -125,7 +125,7 @@ export default function Recorder({ onJobStarted }) {
         )}
       </div>
 
-      <div className="aspect-video w-full overflow-hidden rounded-2xl bg-[#1f1d1a]">
+      <div className="aspect-video w-full overflow-hidden rounded-xl border-[3px] border-[#1f1d1a] shadow-[6px_6px_0_0_#1f1d1a] bg-[#1f1d1a]">
         {previewUrl ? (
           <video
             src={previewUrl}
@@ -151,7 +151,7 @@ export default function Recorder({ onJobStarted }) {
         {!recording && !blob && (
           <button
             onClick={startRecording}
-            className="rounded-full bg-[var(--accent-yellow)] px-5 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--accent-yellow-hover)] transition-colors shadow-sm"
+            className="btn-brutal btn-brutal-primary"
           >
             Start Recording
           </button>
@@ -160,7 +160,7 @@ export default function Recorder({ onJobStarted }) {
           <button
             onClick={stopRecording}
             disabled={!canStop}
-            className="rounded-full bg-[#e8907d] px-5 py-2 text-sm font-semibold text-white hover:bg-[#d17a66] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="btn-brutal btn-brutal-danger"
           >
             Stop {!canStop && `(wait ${MIN_SECONDS - elapsed}s)`}
           </button>
@@ -170,7 +170,7 @@ export default function Recorder({ onJobStarted }) {
             <button
               onClick={handleAnalyze}
               disabled={uploading}
-              className="rounded-full bg-[var(--accent-blue)] px-5 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[#91b4cf] transition-colors disabled:opacity-40"
+              className="btn-brutal btn-brutal-secondary"
             >
               {uploading ? "Uploading..." : "Analyze"}
             </button>
@@ -181,7 +181,7 @@ export default function Recorder({ onJobStarted }) {
                 setPreviewUrl(null);
                 setElapsed(0);
               }}
-              className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-5 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--border)] transition-colors"
+              className="btn-brutal btn-brutal-outline"
             >
               Discard
             </button>

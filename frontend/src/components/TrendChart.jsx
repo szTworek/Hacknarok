@@ -42,8 +42,9 @@ export default function TrendChart({ records }) {
             <Tooltip
               contentStyle={{
                 backgroundColor: "#fff8e6",
-                border: "1px solid #e5d9b3",
+                border: "3px solid #1f1d1a",
                 borderRadius: "0.75rem",
+                boxShadow: "4px 4px 0 0 #1f1d1a",
                 color: "#1f1d1a",
               }}
             />

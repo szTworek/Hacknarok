@@ -68,7 +68,7 @@ export function RecordDetails({ record }) {
           Raw signals
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-2xl bg-[#dce9f2] p-4">
+          <div className="brutal-panel bg-[#dce9f2] p-4">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-[#3f6c8a] mb-2">Video</h4>
             <Field label="PERCLOS" value={record.raw_features.perclos} />
             <Field label="Blink rate" value={record.raw_features.blink_rate} />
@@ -80,7 +80,7 @@ export function RecordDetails({ record }) {
               }
             />
           </div>
-          <div className="rounded-2xl bg-[#f9ecc2] p-4">
+          <div className="brutal-panel bg-[#f9ecc2] p-4">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-[#8a6d1f] mb-2">Audio</h4>
             <Field label="Jitter" value={record.raw_features.jitter} />
             <Field label="Shimmer" value={record.raw_features.shimmer} />
@@ -89,7 +89,7 @@ export function RecordDetails({ record }) {
             <Field label="Arousal" value={record.raw_features.arousal} />
             <Field label="Valence" value={record.raw_features.valence} />
           </div>
-          <div className="rounded-2xl bg-[#e2daf0] p-4">
+          <div className="brutal-panel bg-[#e2daf0] p-4">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-[#6a5a8f] mb-2">Text</h4>
             <Field label="Pause ratio" value={record.raw_features.pause_ratio} />
             <Field label="Fillers" value={record.raw_features.filler_count} />

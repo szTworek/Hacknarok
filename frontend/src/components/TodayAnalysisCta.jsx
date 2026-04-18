@@ -11,10 +11,7 @@ export default function TodayAnalysisCta() {
       <p className="text-sm text-[var(--muted)] max-w-md">
         Nagraj 2-minutowe wideo, żeby zmierzyć swój dzisiejszy stan psychofizyczny.
       </p>
-      <Link
-        href="/analyze"
-        className="rounded-full bg-[var(--accent-yellow)] px-6 py-2.5 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--accent-yellow-hover)] transition-colors shadow-sm"
-      >
+      <Link href="/analyze" className="btn-brutal btn-brutal-primary btn-brutal-lg">
         Rozpocznij analizę
       </Link>
     </div>

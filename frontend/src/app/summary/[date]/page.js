@@ -52,10 +52,7 @@ export default function SummaryPage() {
       {!loading && errorMsg && (
         <div className="card p-8 text-center">
           <p className="text-sm text-[#c06450] mb-4">{errorMsg}</p>
-          <Link
-            href="/"
-            className="inline-block rounded-full bg-[var(--accent-yellow)] px-5 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--accent-yellow-hover)] transition-colors"
-          >
+          <Link href="/" className="btn-brutal btn-brutal-primary">
             Wróć do dashboardu
           </Link>
         </div>

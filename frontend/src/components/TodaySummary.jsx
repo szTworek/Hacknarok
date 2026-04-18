@@ -15,7 +15,7 @@ export default function TodaySummary({ record }) {
         </div>
         <Link
           href={`/summary/${record.date}`}
-          className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--accent-yellow)] hover:border-[var(--accent-yellow)] transition-colors"
+          className="btn-brutal btn-brutal-outline btn-brutal-sm"
         >
           Pełna strona →
         </Link>
