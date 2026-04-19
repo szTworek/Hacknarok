@@ -136,9 +136,9 @@ export default function Home() {
           <div ref={summaryRef} className="scroll-animate scroll-delay-200">
             <TodaySummary record={todayRecord} />
           </div>
-          <div ref={questionsRef} className="scroll-animate scroll-delay-300">
-            <DayQuestions date={todayRecord.date} />
-          </div>
+          {/*<div ref={questionsRef} className="scroll-animate scroll-delay-300">*/}
+          {/*  <DayQuestions date={todayRecord.date} />*/}
+          {/*</div>*/}
         </>
       )}
     </div>

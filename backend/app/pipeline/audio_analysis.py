@@ -1,8 +1,7 @@
 """Audio analysis: wrapper around `model_poc.audio_poc.main`.
 
-Returns the scoring-shape dict plus `_aux` time series consumed by traits.compute_traits.
-`audio_poc.main` already returns the exact 6 scalars `scoring.py` expects. The trait
-module only uses means, so exposing each scalar as a 1-element series works fine here.
+Returns the scoring-shape dict expected by scoring.py.
+`audio_poc.main` already returns the exact 6 scalars `scoring.py` expects.
 """
 
 from __future__ import annotations

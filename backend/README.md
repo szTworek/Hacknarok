@@ -49,7 +49,7 @@ Wszystkie miejsca do podmiany na prawdziwe modele są oznaczone `# TODO: replace
 |---|---|---|
 | [app/pipeline/video_analysis.py](app/pipeline/video_analysis.py) | `analyze_video` zwraca losowe PERCLOS / blink / emocje | MediaPipe Face Mesh → EAR → PERCLOS; DeepFace → emotion distribution |
 | [app/pipeline/audio_analysis.py](app/pipeline/audio_analysis.py) | `analyze_audio` zwraca losowe jitter / shimmer / arousal / valence | Librosa → jitter/shimmer/F0; Wav2Vec2 → arousal/valence |
-| [app/pipeline/text_analysis.py](app/pipeline/text_analysis.py) | `analyze_text` zwraca losowe pauzy / fillery / sentiment | Whisper → transkrypcja; MentalRoBERTa → stress markers + sentiment |
+| [app/pipeline/text_analysis.py](app/pipeline/text_analysis.py) | `analyze_text` zwraca losowe pauzy / fillery | Whisper → transkrypcja; pauzy z word-timestamps + regex na fillery |
 | [app/pipeline/runner.py](app/pipeline/runner.py) | `# TODO: ffmpeg extract audio + frames` | ffmpeg ekstrakcja audio + klatek @ 5 FPS |
 | [requirements.txt](requirements.txt) | brak torch/whisper/mediapipe itd. | dodać `torch, openai-whisper, mediapipe, deepface, librosa, transformers` |
 

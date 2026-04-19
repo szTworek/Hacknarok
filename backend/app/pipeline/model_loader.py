@@ -6,17 +6,14 @@ Usage:
     get_repvgg()               # returns torch model + device
     get_mediapipe_landmarker() # returns MediaPipe FaceLandmarker
     get_wav2vec2()             # triggers local download of audEERING model
-    get_mental_roberta()       # returns (tokenizer, model); None if HF_TOKEN missing
 """
 
 from __future__ import annotations
 
 import logging
-import os
 import sys
 from functools import lru_cache
 from pathlib import Path
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -128,27 +125,6 @@ def get_whisper():
     return model
 
 
-@lru_cache(maxsize=1)
-def get_mental_roberta() -> Optional[tuple]:
-    """Load mental/mental-roberta-base (returns None if HF_TOKEN missing)."""
-    token = os.getenv("HF_TOKEN")
-    if not token:
-        logger.warning(
-            "[model_loader] HF_TOKEN not set; MentalRoBERTa disabled. "
-            "Set HF_TOKEN to enable text-sentiment analysis."
-        )
-        return None
-
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
-    model_name = "mental/mental-roberta-base"
-    tokenizer = AutoTokenizer.from_pretrained(model_name, token=token)
-    model = AutoModelForSequenceClassification.from_pretrained(model_name, token=token)
-    model.eval()
-    logger.info("[model_loader] MentalRoBERTa ready")
-    return tokenizer, model
-
-
 def preload_all() -> None:
     """Warm up every model once; called at FastAPI startup."""
     logger.info("=== preloading ML models ===")
@@ -168,8 +144,4 @@ def preload_all() -> None:
         get_wav2vec2()
     except Exception:
         logger.exception("Wav2Vec2 preload failed")
-    try:
-        get_mental_roberta()
-    except Exception:
-        logger.exception("MentalRoBERTa preload failed")
     logger.info("=== preload done ===")

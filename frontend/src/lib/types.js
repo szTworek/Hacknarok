@@ -5,7 +5,10 @@
  * @typedef {Object} RawFeatures
  * @property {number} perclos
  * @property {number} blink_rate
+ * @property {number} [ear_mean]
+ * @property {number} [blink_duration_mean]
  * @property {Object.<string, number>} emotion_distribution
+ * @property {Object.<string, number>} [emotion_distribution_8]
  * @property {number} jitter
  * @property {number} shimmer
  * @property {number} f0_variance
@@ -14,21 +17,8 @@
  * @property {number} valence
  * @property {number} pause_ratio
  * @property {number} filler_count
- * @property {number} stress_markers
- * @property {number} sentiment
- */
-
-/**
- * @typedef {Object} Traits
- * @property {number} positivity           0..1 — mean valence
- * @property {number} energy               0..1 — mean arousal
- * @property {number} engagement           0..1 — speech-rate / 150 clamped
- * @property {number} focus                0..1 — EAR + blink factor
- * @property {number} emotional_stability  0..1 — 1 - (anger+fear+disgust+sad)/total
- * @property {number} expressiveness       0..1 — (happy+surprise)/total
- * @property {number} fatigue              0..1 — blink factor based
- * @property {Object.<string, number>} emotion_distribution_8 raw 8-class distribution
- * @property {Object.<string, number>} mental_distribution    raw MentalRoBERTa distribution
+ * @property {number|null} [negative_sentiment]
+ * @property {number|null} [cognitive_complexity]
  */
 
 /**
@@ -40,7 +30,6 @@
  * @property {number} cognitive_load      0-100
  * @property {number} apathy              0-100
  * @property {RawFeatures} raw_features
- * @property {Traits|null} [traits]
  */
 
 /**

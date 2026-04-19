@@ -1,7 +1,7 @@
 """Video analysis: PERCLOS + blink rate from MediaPipe + 8-class emotion from RepVGG.
 
 Input: a directory of frame JPEGs sampled at `fps` (produced by ffmpeg_utils.extract_frames).
-Output: dict with scoring-shape keys + `_aux` bag consumed by traits.compute_traits().
+Output: dict with scoring-shape keys expected by scoring.py.
 """
 
 from __future__ import annotations

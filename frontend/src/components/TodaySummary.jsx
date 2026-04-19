@@ -41,7 +41,7 @@ export default function TodaySummary({ record }) {
           </Link>
         </div>
       </div>
-      <RecordDetails record={record} />
+      <RecordDetails record={record} showRawSignals={false} />
       </div>
     </>
   );
