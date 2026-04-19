@@ -15,7 +15,6 @@ _FALLBACK_QUESTIONS = [
     "What can you be grateful for today?",
 ]
 _FALLBACK_DAY_SUMMARY = "no day description"
-_FALLBACK_DAY_ANALYSIS = {"summary": _FALLBACK_DAY_SUMMARY, "N": 0.0, "C": 0.0}
 
 
 def _get_model():
@@ -45,23 +44,9 @@ def _extract_json_array(text: str) -> Optional[list]:
         return None
 
 
-def _extract_json_object(text: str) -> Optional[dict]:
-    """Extract a JSON object from returned text (Gemini may wrap output)."""
-    if not text:
-        return None
-    match = re.search(r"\{.*\}", text, re.DOTALL)
-    if not match:
-        return None
-    try:
-        parsed = json.loads(match.group(0))
-    except json.JSONDecodeError:
-        return None
-    return parsed if isinstance(parsed, dict) else None
-
-
 def _format_history(history: list[dict]) -> str:
     """history: list of dicts with keys date, daily_score, fatigue, stress, cognitive_load, apathy,
-    questions (optional), answer_summary (optional), and optional N/C scores."""
+    questions (optional), answer_summary (optional)."""
     if not history:
         return "(no historical data)"
     lines = []
@@ -73,16 +58,12 @@ def _format_history(history: list[dict]) -> str:
         )
         questions = day.get("questions") or []
         summary = day.get("answer_summary")
-        negative = day.get("answer_negative_sentiment")
-        complexity = day.get("answer_cognitive_complexity")
         if questions:
             line += "\n  questions that day:"
             for q in questions:
                 line += f"\n    * {q}"
         if summary:
             line += f"\n  day summary: {summary}"
-        if negative is not None or complexity is not None:
-            line += f"\n  transcript metrics: N={negative}, C={complexity}"
         lines.append(line)
     return "\n".join(lines)
 
@@ -124,57 +105,39 @@ def generate_questions(history: list[dict]) -> list[str]:
 
 
 def summarize_day(questions: list[str], transcript: str) -> str:
-    """Given 3 questions and the transcript, return JSON string with:
-    - summary: descriptive day summary (2-3 sentences, English)
-    - N: negative sentiment score in [0,1]
-    - C: cognitive complexity score in [0,1]
+    """Given 3 questions and a transcript of the user's response, return ONE
+    descriptive, narrative summary of the day (2-3 sentences, in English).
+    Do not answer the questions point by point — paint an overall picture of the day.
     """
     if not transcript or not transcript.strip():
-        return json.dumps(_FALLBACK_DAY_ANALYSIS)
+        return _FALLBACK_DAY_SUMMARY
 
     model = _get_model()
     if model is None:
-        return json.dumps(_FALLBACK_DAY_ANALYSIS)
+        return _FALLBACK_DAY_SUMMARY
 
     numbered_qs = "\n".join(f"- {q}" for q in questions)
     prompt = (
         "Below are the questions asked to the user and a transcript of their response.\n"
-        "Analyze the response and return ONE JSON object with exactly these keys: summary, N, C.\n"
-        "summary: descriptive narrative summary of their day in English (2-3 sentences), "
-        "third person, neutral tone.\n"
-        "N: negative sentiment score from the transcript, normalized to [0,1].\n"
-        "C: cognitive complexity score (e.g., sentence length, vocabulary diversity), normalized to [0,1].\n"
+        "Write ONE descriptive, narrative summary of their day in English (2-3 sentences).\n"
         "Do not answer the questions point by point and do not quote the questions. "
-        "Focus on the overall picture of the day: mood, energy, what mattered, how they felt.\n\n"
+        "Focus on the overall picture of the day: mood, energy, what mattered, how they felt.\n"
+        "Write in the third person, in a neutral tone.\n\n"
         f"Questions (context, what they were asked about):\n{numbered_qs}\n\n"
         f"Transcript:\n{transcript}\n\n"
-        "Return ONLY valid JSON, no markdown, no comments, no extra keys.\n"
-        'Example: {"summary":"...", "N":0.37, "C":0.62}'
+        "Return the summary text only, no quotes, no formatting, no prefixes."
     )
 
     try:
         resp = model.generate_content(
             prompt,
-            generation_config={"response_mime_type": "application/json", "temperature": 0.5},
+            generation_config={"temperature": 0.5},
         )
-        parsed = _extract_json_object(resp.text)
-        if parsed:
-            summary = str(parsed.get("summary", "")).strip()
-            try:
-                negative = float(parsed.get("N", 0.0))
-                complexity = float(parsed.get("C", 0.0))
-            except (TypeError, ValueError):
-                negative, complexity = 0.0, 0.0
-
-            result = {
-                "summary": summary or _FALLBACK_DAY_SUMMARY,
-                "N": max(0.0, min(1.0, negative)),
-                "C": max(0.0, min(1.0, complexity)),
-            }
-            return json.dumps(result)
-
-        logger.warning("[gemini] summarize_day: invalid response: %r", resp.text)
+        text = (resp.text or "").strip().strip('"').strip()
+        if text:
+            return text
+        logger.warning("[gemini] summarize_day: empty response")
     except Exception:  # noqa: BLE001
         logger.exception("[gemini] summarize_day failed")
 
-    return json.dumps(_FALLBACK_DAY_ANALYSIS)
+    return _FALLBACK_DAY_SUMMARY

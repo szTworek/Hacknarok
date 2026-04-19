@@ -5,6 +5,7 @@ import { postAnalyze } from "../app/api-client";
 
 const MAX_SECONDS = 120;
 const MIN_SECONDS = 10;
+const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB
 
 export default function Recorder({ onJobStarted }) {
   const [stream, setStream] = useState(null);
@@ -14,11 +15,14 @@ export default function Recorder({ onJobStarted }) {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [permissionError, setPermissionError] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [uploadMode, setUploadMode] = useState(false);
+  const [fileName, setFileName] = useState(null);
 
   const mediaRecorderRef = useRef(null);
   const chunksRef = useRef([]);
   const liveVideoRef = useRef(null);
   const timerRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -107,6 +111,45 @@ export default function Recorder({ onJobStarted }) {
     }
   }
 
+  function handleFileSelect(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    if (!file.type.startsWith("video/")) {
+      setPermissionError("Please select a valid video file");
+      return;
+    }
+
+    // Validate file size
+    if (file.size > MAX_FILE_SIZE) {
+      setPermissionError(`File size must be less than ${MAX_FILE_SIZE / 1024 / 1024}MB`);
+      return;
+    }
+
+    setPermissionError(null);
+    setBlob(file);
+    setFileName(file.name);
+    setPreviewUrl(URL.createObjectURL(file));
+    setUploadMode(true);
+  }
+
+  function handleUploadClick() {
+    fileInputRef.current?.click();
+  }
+
+  function handleDiscard() {
+    setBlob(null);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    setElapsed(0);
+    setFileName(null);
+    setUploadMode(false);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
+
   const remaining = MAX_SECONDS - elapsed;
   const mm = String(Math.floor(remaining / 60)).padStart(2, "0");
   const ss = String(remaining % 60).padStart(2, "0");
@@ -117,7 +160,7 @@ export default function Recorder({ onJobStarted }) {
     <div className="card p-5 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <h2 className="font-serif-display text-xl font-semibold text-[var(--foreground)]">
-          Recording (2:00)
+          {uploadMode ? "Uploaded Video" : "Recording (2:00)"}
         </h2>
         {recording && (
           <span className="font-mono text-2xl text-[#c06450] tabular-nums animate-pulse">
@@ -125,6 +168,13 @@ export default function Recorder({ onJobStarted }) {
           </span>
         )}
       </div>
+
+      {fileName && (
+        <div className="text-sm text-[var(--muted)] flex items-center gap-2">
+          <span className="text-[#8fcaa8]">📁</span>
+          <span className="truncate">{fileName}</span>
+        </div>
+      )}
 
       {recording && (
         <div className="relative h-2 bg-[var(--surface-muted)] rounded-full overflow-hidden border-2 border-[var(--ink)]">
@@ -161,14 +211,30 @@ export default function Recorder({ onJobStarted }) {
         <p className="text-sm text-[#c06450]">{permissionError}</p>
       )}
 
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="video/*"
+        onChange={handleFileSelect}
+        className="hidden"
+      />
+
       <div className="flex flex-wrap gap-2 justify-end">
         {!recording && !blob && (
-          <button
-            onClick={startRecording}
-            className="btn-brutal btn-brutal-primary"
-          >
-            Start Recording
-          </button>
+          <>
+            <button
+              onClick={startRecording}
+              className="btn-brutal btn-brutal-primary"
+            >
+              Start Recording
+            </button>
+            <button
+              onClick={handleUploadClick}
+              className="btn-brutal btn-brutal-secondary"
+            >
+              Upload Video
+            </button>
+          </>
         )}
         {recording && (
           <button
@@ -182,12 +248,7 @@ export default function Recorder({ onJobStarted }) {
         {blob && !recording && (
           <>
             <button
-              onClick={() => {
-                setBlob(null);
-                if (previewUrl) URL.revokeObjectURL(previewUrl);
-                setPreviewUrl(null);
-                setElapsed(0);
-              }}
+              onClick={handleDiscard}
               className="btn-brutal btn-brutal-outline"
             >
               Discard
