@@ -1,0 +1,50 @@
+[
+  {
+    "face_id": "face_0",
+    "emotion": "neutral",
+    "time_offset_seconds": 0,
+    "timestamp": "2026-04-18T21:35:33Z"
+  },
+  {
+    "face_id": "face_1",
+    "emotion": "neutral",
+    "time_offset_seconds": 0,
+    "timestamp": "2026-04-18T21:35:33Z"
+  },
+  {
+    "face_id": "face_2",
+    "emotion": "anger",
+    "time_offset_seconds": 0,
+    "timestamp": "2026-04-18T21:35:33Z"
+  },
+  {
+    "face_id": "face_2",
+    "emotion": "neutral",
+    "time_offset_seconds": 4,
+    "timestamp": "2026-04-18T21:35:36Z"
+  },
+  {
+    "face_id": "face_3",
+    "emotion": "neutral",
+    "time_offset_seconds": 7,
+    "timestamp": "2026-04-18T21:35:40Z"
+  },
+  {
+    "face_id": "face_3",
+    "emotion": "anger",
+    "time_offset_seconds": 10,
+    "timestamp": "2026-04-18T21:35:42Z"
+  },
+  {
+    "face_id": "face_3",
+    "emotion": "neutral",
+    "time_offset_seconds": 16,
+    "timestamp": "2026-04-18T21:35:48Z"
+  },
+  {
+    "face_id": "face_4",
+    "emotion": "neutral",
+    "time_offset_seconds": 18,
+    "timestamp": "2026-04-18T21:35:50Z"
+  }
+]

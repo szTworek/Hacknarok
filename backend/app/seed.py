@@ -17,7 +17,7 @@ import random
 from datetime import date, timedelta
 
 from . import questions_storage, storage
-from .models import DailyQuestionSet, RawFeatures, ScoreRecord
+from .models import DailyQuestionSet, RawFeatures, ScoreRecord, Traits
 
 NUM_DAYS = 45
 BASELINE = 72
@@ -86,6 +86,46 @@ def _gen_question_set(day: date, target_score: int) -> DailyQuestionSet:
         date=day.isoformat(),
         questions=questions,
         answer_summary=_pick_summary(stress_level, rng),
+        answer_negative_sentiment=round(0.1 + 0.75 * stress_level + rng.uniform(-0.05, 0.05), 3),
+        answer_cognitive_complexity=round(0.3 + 0.3 * rng.random(), 3),
+    )
+
+
+REPVGG_LABELS = ("anger", "contempt", "disgust", "fear", "happy", "neutral", "sad", "surprise")
+MENTAL_LABELS = ("neutral", "depressed", "anxiety", "stressed", "suicidal")
+
+
+def _gen_traits_for_score(target_score: int) -> Traits:
+    """Heurystycznie generuje 7 cech ~ 0..1 odwrotnie do stress_level."""
+    stress_level = max(0.0, min(1.0, (100 - target_score) / 100))
+    good = 1.0 - stress_level
+
+    def _pick(center: float, spread: float = 0.1) -> float:
+        v = center + random.uniform(-spread, spread)
+        return max(0.0, min(1.0, v))
+
+    e8_raw = [random.random() for _ in REPVGG_LABELS]
+    total_e = sum(e8_raw) or 1.0
+    emotion_distribution_8 = {
+        label: round(v / total_e, 3) for label, v in zip(REPVGG_LABELS, e8_raw)
+    }
+
+    m_raw = [random.random() for _ in MENTAL_LABELS]
+    total_m = sum(m_raw) or 1.0
+    mental_distribution = {
+        label: round(v / total_m, 3) for label, v in zip(MENTAL_LABELS, m_raw)
+    }
+
+    return Traits(
+        positivity=_pick(good * 0.8 + 0.1),
+        energy=_pick(good * 0.7 + 0.15),
+        engagement=_pick(good * 0.6 + 0.2),
+        focus=_pick(good * 0.7 + 0.15),
+        emotional_stability=_pick(good * 0.75 + 0.1),
+        expressiveness=_pick(good * 0.5 + 0.2),
+        fatigue=_pick(stress_level * 0.7 + 0.1),
+        emotion_distribution_8=emotion_distribution_8,
+        mental_distribution=mental_distribution,
     )
 
 
@@ -117,10 +157,31 @@ def _gen_raw_features_for_score(target_score: int) -> RawFeatures:
         "anger": round(anger / total, 3),
     }
 
+    # 8-class: split 5-class into RepVGG labels (happy->happy+surprise, fear->fear+disgust, neutral->neutral+contempt)
+    happy_share = happy / total
+    fear_share = fear / total
+    neutral_share = neutral / total
+    e8 = {
+        "anger": round(anger / total, 3),
+        "contempt": round(neutral_share * 0.15, 3),
+        "disgust": round(fear_share * 0.35, 3),
+        "fear": round(fear_share * 0.65, 3),
+        "happy": round(happy_share * 0.7, 3),
+        "neutral": round(neutral_share * 0.85, 3),
+        "sad": round(sad / total, 3),
+        "surprise": round(happy_share * 0.3, 3),
+    }
+    # renormalize
+    e8_total = sum(e8.values()) or 1.0
+    emotion_distribution_8 = {k: round(v / e8_total, 4) for k, v in e8.items()}
+
     return RawFeatures(
         perclos=round(_pick(0.12, 0.45), 3),
         blink_rate=round(_pick(6, 18, "worse_down"), 1),
+        ear_mean=round(_pick(0.15, 0.35, "worse_down"), 3),
+        blink_duration_mean=round(_pick(0.08, 0.35), 3),
         emotion_distribution=emotion_distribution,
+        emotion_distribution_8=emotion_distribution_8,
         jitter=round(_pick(0.005, 0.04), 4),
         shimmer=round(_pick(0.02, 0.08), 4),
         f0_variance=round(_pick(10, 80, "worse_down"), 2),
@@ -131,6 +192,8 @@ def _gen_raw_features_for_score(target_score: int) -> RawFeatures:
         filler_count=int(_pick(0, 25)),
         stress_markers=round(_pick(0.0, 0.6), 3),
         sentiment=round(_pick(-0.9, 0.9, "worse_down"), 3),
+        negative_sentiment=round(_pick(0.05, 0.85), 3),
+        cognitive_complexity=round(_pick(0.15, 0.75), 3),
     )
 
 
@@ -173,6 +236,7 @@ def generate() -> tuple[list[ScoreRecord], list[DailyQuestionSet]]:
         target = _target_score(day, i)
         subs = _derive_subscores(target)
         rf = _gen_raw_features_for_score(target)
+        traits = _gen_traits_for_score(target)
         records.append(
             ScoreRecord(
                 date=day.isoformat(),
@@ -182,6 +246,7 @@ def generate() -> tuple[list[ScoreRecord], list[DailyQuestionSet]]:
                 cognitive_load=subs["cognitive_load"],
                 apathy=subs["apathy"],
                 raw_features=rf,
+                traits=traits,
             )
         )
         qsets.append(_gen_question_set(day, target))

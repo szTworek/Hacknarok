@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { getDay } from "../../api-client";
 import { RecordDetails } from "../../../components/scoreDisplay";
 import DayQuestions from "../../../components/DayQuestions";
+import TraitsRadar from "../../../components/TraitsRadar";
 
 export default function SummaryPage() {
   const params = useParams();
@@ -64,6 +65,7 @@ export default function SummaryPage() {
           <div className="card p-6 animate-fade-in-up">
             <RecordDetails record={record} />
           </div>
+          {record.traits && <TraitsRadar traits={record.traits} />}
           <DayQuestions date={date} />
         </>
       )}

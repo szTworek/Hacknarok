@@ -1,26 +1,23 @@
 """
 Agregacja surowych metryk -> 4 sub-score + daily_score.
 
-To NIE jest mock -- to realna, heurystyczna logika scoringu dla hackathonu.
-Progi normalizacji i wagi sa arbitralne ale oparte na literaturze
-(PERCLOS >0.3 = zmeczenie, blink_rate <8 lub >20 = anomalia, jitter >0.02 = stres).
-Trzymaj je nazwanymi stalymi zeby byly latwe do tuningu.
+Wzory zaportowane z `backend/heuristic.py` (gałąź multimodal_features) —
+psychologiczne konstrukty Stress/Fatigue/CognitiveLoad/Apathy.
+
+N (negative sentiment) i C (cognitive complexity) pochodzą z `gemini_service.summarize_day`
+(cherry-pick z gałęzi frontend) i wchodzą bezpośrednio do wzorów Stress i CognitiveLoad.
+
+Radar 7-cech (traits.py) zostaje jako secondary display — renderowany obok sub-score'ow.
 """
 
 from .scoring_weights import (
-    PERCLOS_RANGE,
-    BLINK_RATE_RANGE,
-    F0_VAR_RANGE,
     AROUSAL_RANGE,
-    JITTER_RANGE,
-    STRESS_MARKERS_RANGE,
-    PAUSE_RATIO_RANGE,
-    FILLER_RANGE,
+    BLINK_DURATION_RANGE,
+    EAR_RANGE,
     SPEECH_RATE_RANGE,
     VALENCE_RANGE,
-    SENTIMENT_RANGE,
-    FATIGUE_WEIGHTS,
     STRESS_WEIGHTS,
+    FATIGUE_WEIGHTS,
     COG_LOAD_WEIGHTS,
     APATHY_WEIGHTS,
     SUBSCORE_WEIGHTS,
@@ -28,49 +25,96 @@ from .scoring_weights import (
 from ..models import RawFeatures, ScoreRecord
 
 
+def _clip(x: float, lo: float = 0.0, hi: float = 1.0) -> float:
+    return max(lo, min(hi, x))
+
+
 def _norm(x: float, lo: float, hi: float) -> float:
     """Linear scaling to 0..1, clamped."""
     if hi == lo:
         return 0.0
-    v = (x - lo) / (hi - lo)
-    return max(0.0, min(1.0, v))
+    return _clip((x - lo) / (hi - lo))
 
 
-def _fatigue(rf: RawFeatures) -> float:
-    w = FATIGUE_WEIGHTS
-    return 100 * (
-        w["perclos"] * _norm(rf.perclos, *PERCLOS_RANGE)
-        + w["blink_rate"] * (1 - _norm(rf.blink_rate, *BLINK_RATE_RANGE))
-        + w["f0_variance"] * (1 - _norm(rf.f0_variance, *F0_VAR_RANGE))
-    )
+def _emo(rf: RawFeatures, *keys: str) -> float:
+    """Sum the probability mass of named emotions in the 8-class distribution.
+
+    Falls back to the folded 5-class dict if 8-class is empty (backward compat).
+    """
+    dist = rf.emotion_distribution_8 or rf.emotion_distribution
+    return sum(dist.get(k, 0.0) for k in keys)
 
 
 def _stress(rf: RawFeatures) -> float:
+    """Stress = 0.25*(1-V) + 0.20*(B/60) + 0.20*N + 0.15*A + 0.20*(anger+fear+disgust+contempt)"""
     w = STRESS_WEIGHTS
-    return 100 * (
-        w["arousal"] * _norm(rf.arousal, *AROUSAL_RANGE)
-        + w["jitter"] * _norm(rf.jitter, *JITTER_RANGE)
-        + w["stress_markers"] * _norm(rf.stress_markers, *STRESS_MARKERS_RANGE)
+    V_norm = _norm(rf.valence, *VALENCE_RANGE)
+    B_norm = _clip(rf.blink_rate / 60.0)
+    N = rf.negative_sentiment if rf.negative_sentiment is not None else 0.0
+    A = _norm(rf.arousal, *AROUSAL_RANGE)
+    emo_stress = _emo(rf, "anger", "fear", "disgust", "contempt")
+    score = (
+        w["valence_inv"] * (1.0 - V_norm)
+        + w["blink_rate"] * B_norm
+        + w["negative_sent"] * N
+        + w["arousal"] * A
+        + w["emo_stress"] * emo_stress
     )
+    return 100.0 * _clip(score)
+
+
+def _fatigue(rf: RawFeatures) -> float:
+    """Fatigue = 0.30*(1-EAR) + 0.20*(B/60) + 0.20*D_blink + 0.15*(1-A) + 0.15*(sad+neutral)"""
+    w = FATIGUE_WEIGHTS
+    EAR = _norm(rf.ear_mean, *EAR_RANGE)
+    B_norm = _clip(rf.blink_rate / 60.0)
+    D_blink = _norm(rf.blink_duration_mean, *BLINK_DURATION_RANGE)
+    A = _norm(rf.arousal, *AROUSAL_RANGE)
+    emo_low = _emo(rf, "sad", "neutral")
+    score = (
+        w["ear_closed"] * (1.0 - EAR)
+        + w["blink_rate"] * B_norm
+        + w["blink_duration"] * D_blink
+        + w["arousal_inv"] * (1.0 - A)
+        + w["emo_low"] * emo_low
+    )
+    return 100.0 * _clip(score)
 
 
 def _cognitive_load(rf: RawFeatures) -> float:
+    """CogLoad = 0.30*C + 0.25*(1-S_norm) + 0.20*pause_proxy + 0.25*(neutral+surprise)"""
     w = COG_LOAD_WEIGHTS
-    return 100 * (
-        w["pause_ratio"] * _norm(rf.pause_ratio, *PAUSE_RATIO_RANGE)
-        + w["filler"] * _norm(rf.filler_count, *FILLER_RANGE)
-        + w["speech_rate"] * (1 - _norm(rf.speech_rate_wpm, *SPEECH_RATE_RANGE))
+    C = rf.cognitive_complexity if rf.cognitive_complexity is not None else 0.0
+    S_norm = _norm(rf.speech_rate_wpm, *SPEECH_RATE_RANGE)
+    pause_proxy = _clip(rf.pause_ratio)
+    emo_cog = _emo(rf, "neutral", "surprise")
+    score = (
+        w["complexity"] * C
+        + w["speech_slow"] * (1.0 - S_norm)
+        + w["pause_proxy"] * pause_proxy
+        + w["emo_cognitive"] * emo_cog
     )
+    return 100.0 * _clip(score)
 
 
 def _apathy(rf: RawFeatures) -> float:
+    """Apathy = 0.40*neutral + 0.20*(1-happy) + 0.20*(1-|V_centered|) + 0.20*(1-A)
+
+    V_centered = 2*V_norm - 1 in [-1,1]; |V_centered| = 1 when extreme, 0 when neutral.
+    """
     w = APATHY_WEIGHTS
-    neutral_ratio = rf.emotion_distribution.get("neutral", 0.0)
-    return 100 * (
-        w["neutral"] * neutral_ratio
-        + w["valence"] * (1 - _norm(rf.valence, *VALENCE_RANGE))
-        + w["sentiment"] * (1 - _norm(rf.sentiment, *SENTIMENT_RANGE))
+    neutral = _emo(rf, "neutral")
+    happy = _emo(rf, "happy")
+    V_norm = _norm(rf.valence, *VALENCE_RANGE)
+    V_centered_abs = abs(2.0 * V_norm - 1.0)
+    A = _norm(rf.arousal, *AROUSAL_RANGE)
+    score = (
+        w["neutral"] * neutral
+        + w["no_happy"] * (1.0 - happy)
+        + w["flat_valence"] * (1.0 - V_centered_abs)
+        + w["arousal_inv"] * (1.0 - A)
     )
+    return 100.0 * _clip(score)
 
 
 def compute_subscores(rf: RawFeatures) -> dict[str, int]:
