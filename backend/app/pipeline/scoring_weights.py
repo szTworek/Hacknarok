@@ -18,12 +18,10 @@ BLINK_RATE_RANGE = (5.0, 20.0)
 F0_VAR_RANGE = (5.0, 100.0)
 AROUSAL_RANGE = (0.1, 1.0)
 JITTER_RANGE = (0.003, 0.05)
-STRESS_MARKERS_RANGE = (0.0, 0.7)
 PAUSE_RATIO_RANGE = (0.03, 0.4)
 FILLER_RANGE = (0, 30)
 SPEECH_RATE_RANGE = (0.0, 150.0)  # wg multimodal: S_norm = clip(S / 150, 0, 1)
 VALENCE_RANGE = (0.0, 1.0)
-SENTIMENT_RANGE = (-1.0, 1.0)
 EAR_RANGE = (0.0, 0.4)  # EAR_norm = clip(ear / 0.4, 0, 1) — 0.4 to typowy max EAR
 BLINK_DURATION_RANGE = (0.0, 0.5)  # mikrosen: >0.5 s closed = wysokie fatigue
 N_RANGE = (0.0, 1.0)  # Gemini już zwraca w [0,1]

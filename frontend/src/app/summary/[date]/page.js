@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { getDay } from "../../api-client";
 import { RecordDetails } from "../../../components/scoreDisplay";
 import DayQuestions from "../../../components/DayQuestions";
-import TraitsRadar from "../../../components/TraitsRadar";
+import EmotionRadar from "../../../components/EmotionRadar";
 
 export default function SummaryPage() {
   const params = useParams();
@@ -39,7 +39,6 @@ export default function SummaryPage() {
       </Link>
 
       <header className="mb-8 animate-fade-in-up">
-        <p className="text-xs uppercase tracking-wide text-[var(--subtle)]">Summary</p>
         <h1 className="font-serif-display text-3xl md:text-5xl font-semibold text-[var(--foreground)] leading-tight mt-1">
           {date}
         </h1>
@@ -65,7 +64,9 @@ export default function SummaryPage() {
           <div className="card p-6 animate-fade-in-up">
             <RecordDetails record={record} />
           </div>
-          {record.traits && <TraitsRadar traits={record.traits} />}
+          {record.raw_features?.emotion_distribution_8 && (
+            <EmotionRadar distribution={record.raw_features.emotion_distribution_8} />
+          )}
           <DayQuestions date={date} />
         </>
       )}

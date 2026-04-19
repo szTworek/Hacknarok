@@ -12,7 +12,6 @@ from . import (
     ffmpeg_utils,
     scoring,
     text_analysis,
-    traits as traits_mod,
     video_analysis,
 )
 
@@ -78,9 +77,9 @@ def run_pipeline(video_path: str, job_id: str) -> None:
       2. ffmpeg: extract audio (wav 16 kHz) + frames @ DEFAULT_FPS.
       3. Whisper: transcribe once (shared by text pipeline + Gemini summary).
       4. Run video / audio / text analysis sequentially.
-      5. Aggregate raw features into a 4-subscore ScoreRecord (scoring.py).
-      6. Run traits.compute_traits for the secondary 7-trait radar.
-      7. Persist record, fill Gemini day summary, mark job "done".
+      5. Call Gemini summarize_day for N/C scores + narrative summary.
+      6. Aggregate raw features into a 4-subscore ScoreRecord (scoring.py).
+      7. Persist record, mark job "done".
     """
     audio_path: str | None = None
     frames_dir: str | None = None
@@ -113,22 +112,6 @@ def run_pipeline(video_path: str, job_id: str) -> None:
         raw_features["cognitive_complexity"] = complexity
 
         record = scoring.aggregate(raw_features, date=date)
-
-        try:
-            record.traits = traits_mod.compute_traits(
-                valence_series=audio_raw["_aux"]["valence_series"],
-                arousal_series=audio_raw["_aux"]["arousal_series"],
-                speech_rate_series=audio_raw["_aux"]["speech_rate_series"],
-                ear_values=video_raw["_aux"]["ear_values"],
-                blink_count=video_raw["_aux"]["blink_count"],
-                blink_durations=video_raw["_aux"]["blink_durations"],
-                duration_s=video_raw["_aux"]["duration_s"],
-                emotion_counts_8=video_raw["_aux"]["emotion_counts_8"],
-                emotion_distribution_8=video_raw["_aux"]["emotion_distribution_8"],
-                mental_distribution=text_raw["_aux"]["mental_distribution"],
-            )
-        except Exception:
-            logger.exception("[pipeline] traits.compute_traits failed; record.traits stays None")
 
         storage.append_record(record)
         jobs.update_job(job_id, "done", result=record)
