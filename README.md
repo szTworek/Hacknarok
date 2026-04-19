@@ -1,3 +1,11 @@
+
+![Slide 1](slides/1.png)
+![Slide 2](slides/2.png)
+![Slide 3](slides/3.png)
+![Slide 4](slides/4.png)
+![Slide 5](slides/5.png)
+![Slide 6](slides/6.png)
+
 # Hacknarok
 
 A dashboard for daily psychophysical state analysis — you record a short video with your camera and microphone, and the app shows how you feel today and how it's been changing over time.
