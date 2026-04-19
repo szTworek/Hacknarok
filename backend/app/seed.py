@@ -86,6 +86,8 @@ def _gen_question_set(day: date, target_score: int) -> DailyQuestionSet:
         date=day.isoformat(),
         questions=questions,
         answer_summary=_pick_summary(stress_level, rng),
+        answer_negative_sentiment=round(0.1 + 0.75 * stress_level + rng.uniform(-0.05, 0.05), 3),
+        answer_cognitive_complexity=round(0.3 + 0.3 * rng.random(), 3),
     )
 
 
@@ -155,10 +157,31 @@ def _gen_raw_features_for_score(target_score: int) -> RawFeatures:
         "anger": round(anger / total, 3),
     }
 
+    # 8-class: split 5-class into RepVGG labels (happy->happy+surprise, fear->fear+disgust, neutral->neutral+contempt)
+    happy_share = happy / total
+    fear_share = fear / total
+    neutral_share = neutral / total
+    e8 = {
+        "anger": round(anger / total, 3),
+        "contempt": round(neutral_share * 0.15, 3),
+        "disgust": round(fear_share * 0.35, 3),
+        "fear": round(fear_share * 0.65, 3),
+        "happy": round(happy_share * 0.7, 3),
+        "neutral": round(neutral_share * 0.85, 3),
+        "sad": round(sad / total, 3),
+        "surprise": round(happy_share * 0.3, 3),
+    }
+    # renormalize
+    e8_total = sum(e8.values()) or 1.0
+    emotion_distribution_8 = {k: round(v / e8_total, 4) for k, v in e8.items()}
+
     return RawFeatures(
         perclos=round(_pick(0.12, 0.45), 3),
         blink_rate=round(_pick(6, 18, "worse_down"), 1),
+        ear_mean=round(_pick(0.15, 0.35, "worse_down"), 3),
+        blink_duration_mean=round(_pick(0.08, 0.35), 3),
         emotion_distribution=emotion_distribution,
+        emotion_distribution_8=emotion_distribution_8,
         jitter=round(_pick(0.005, 0.04), 4),
         shimmer=round(_pick(0.02, 0.08), 4),
         f0_variance=round(_pick(10, 80, "worse_down"), 2),
@@ -169,6 +192,8 @@ def _gen_raw_features_for_score(target_score: int) -> RawFeatures:
         filler_count=int(_pick(0, 25)),
         stress_markers=round(_pick(0.0, 0.6), 3),
         sentiment=round(_pick(-0.9, 0.9, "worse_down"), 3),
+        negative_sentiment=round(_pick(0.05, 0.85), 3),
+        cognitive_complexity=round(_pick(0.15, 0.75), 3),
     )
 
 

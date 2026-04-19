@@ -48,16 +48,9 @@ def get_repvgg():
 
 
 @lru_cache(maxsize=1)
-def get_mediapipe_landmarker():
-    """Return a MediaPipe FaceLandmarker in VIDEO mode."""
+def _ensure_face_landmarker_model() -> str:
+    """Download face_landmarker.task once; return its path."""
     import urllib.request
-
-    from mediapipe.tasks import python as mp_tasks
-    from mediapipe.tasks.python.vision import (
-        FaceLandmarker,
-        FaceLandmarkerOptions,
-        RunningMode,
-    )
 
     model_url = (
         "https://storage.googleapis.com/mediapipe-models/"
@@ -67,9 +60,27 @@ def get_mediapipe_landmarker():
         logger.info("[model_loader] downloading face_landmarker.task...")
         FACE_LANDMARKER_PATH.parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(model_url, FACE_LANDMARKER_PATH.as_posix())
+    return FACE_LANDMARKER_PATH.as_posix()
+
+
+def get_mediapipe_landmarker():
+    """Return a fresh MediaPipe FaceLandmarker in VIDEO mode.
+
+    Not cached: VIDEO mode stores the last timestamp internally and rejects
+    non-monotonic input, so reusing one instance across videos fails. Callers
+    must close() the returned landmarker when done.
+    """
+    from mediapipe.tasks import python as mp_tasks
+    from mediapipe.tasks.python.vision import (
+        FaceLandmarker,
+        FaceLandmarkerOptions,
+        RunningMode,
+    )
+
+    model_path = _ensure_face_landmarker_model()
 
     base = mp_tasks.BaseOptions(
-        model_asset_path=FACE_LANDMARKER_PATH.as_posix(),
+        model_asset_path=model_path,
         delegate=mp_tasks.BaseOptions.Delegate.CPU,
     )
     opts = FaceLandmarkerOptions(
@@ -146,7 +157,7 @@ def preload_all() -> None:
     except Exception:
         logger.exception("RepVGG preload failed")
     try:
-        get_mediapipe_landmarker()
+        _ensure_face_landmarker_model()
     except Exception:
         logger.exception("MediaPipe preload failed")
     try:

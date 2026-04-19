@@ -102,60 +102,66 @@ def analyze_video(frames_dir: Optional[str], fps: int = DEFAULT_FPS) -> dict:
     face_crops_batch: list = []
     batch_flush_every = 8
 
-    for idx, frame_path in enumerate(frames):
-        bgr = cv2.imread(frame_path.as_posix())
-        if bgr is None:
-            continue
-        h, w = bgr.shape[:2]
-        rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-        mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
-        ts_ms = int((idx * frame_interval) * 1000)
+    try:
+        for idx, frame_path in enumerate(frames):
+            bgr = cv2.imread(frame_path.as_posix())
+            if bgr is None:
+                continue
+            h, w = bgr.shape[:2]
+            rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+            mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+            ts_ms = int((idx * frame_interval) * 1000)
 
-        try:
-            detection = landmarker.detect_for_video(mp_img, ts_ms)
-        except Exception:
-            logger.exception("mediapipe detect failed on frame %d", idx)
-            continue
+            try:
+                detection = landmarker.detect_for_video(mp_img, ts_ms)
+            except Exception:
+                logger.exception("mediapipe detect failed on frame %d", idx)
+                continue
 
-        if not detection.face_landmarks:
-            continue
+            if not detection.face_landmarks:
+                continue
 
-        lm = detection.face_landmarks[0]
-        ear_l = _compute_ear(lm, LEFT_EYE_IDX)
-        ear_r = _compute_ear(lm, RIGHT_EYE_IDX)
-        raw_ear = (ear_l + ear_r) / 2.0
-        ear_buf.append(raw_ear)
-        ear_sm = sum(ear_buf) / len(ear_buf)
-        closed = ear_sm < EAR_THRESHOLD
+            lm = detection.face_landmarks[0]
+            ear_l = _compute_ear(lm, LEFT_EYE_IDX)
+            ear_r = _compute_ear(lm, RIGHT_EYE_IDX)
+            raw_ear = (ear_l + ear_r) / 2.0
+            ear_buf.append(raw_ear)
+            ear_sm = sum(ear_buf) / len(ear_buf)
+            closed = ear_sm < EAR_THRESHOLD
 
-        ear_values.append(float(ear_sm))
-        ear_closed_flags.append(bool(closed))
+            ear_values.append(float(ear_sm))
+            ear_closed_flags.append(bool(closed))
 
-        if closed:
-            if consec_closed == 0:
-                _blink_start_idx = idx
-            consec_closed += 1
-        else:
-            if consec_closed >= BLINK_CONSEC and _blink_start_idx is not None:
-                blink_count += 1
-                blink_durations.append((idx - _blink_start_idx) * frame_interval)
-            consec_closed = 0
-            _blink_start_idx = None
+            if closed:
+                if consec_closed == 0:
+                    _blink_start_idx = idx
+                consec_closed += 1
+            else:
+                if consec_closed >= BLINK_CONSEC and _blink_start_idx is not None:
+                    blink_count += 1
+                    blink_durations.append((idx - _blink_start_idx) * frame_interval)
+                consec_closed = 0
+                _blink_start_idx = None
 
-        if idx % EMOTION_EVERY_N_FRAMES == 0:
-            x1, y1, x2, y2 = _face_bbox(lm, h, w)
-            if x2 > x1 and y2 > y1:
-                face_crops_batch.append(bgr[y1:y2, x1:x2].copy())
+            if idx % EMOTION_EVERY_N_FRAMES == 0:
+                x1, y1, x2, y2 = _face_bbox(lm, h, w)
+                if x2 > x1 and y2 > y1:
+                    face_crops_batch.append(bgr[y1:y2, x1:x2].copy())
 
-        if len(face_crops_batch) >= batch_flush_every:
+            if len(face_crops_batch) >= batch_flush_every:
+                for label, _idx in emotion_pkg.detect_emotion(face_crops_batch, conf=False):
+                    emotion_counts_8[label] = emotion_counts_8.get(label, 0) + 1
+                face_crops_batch.clear()
+
+        if face_crops_batch:
             for label, _idx in emotion_pkg.detect_emotion(face_crops_batch, conf=False):
                 emotion_counts_8[label] = emotion_counts_8.get(label, 0) + 1
             face_crops_batch.clear()
-
-    if face_crops_batch:
-        for label, _idx in emotion_pkg.detect_emotion(face_crops_batch, conf=False):
-            emotion_counts_8[label] = emotion_counts_8.get(label, 0) + 1
-        face_crops_batch.clear()
+    finally:
+        try:
+            landmarker.close()
+        except Exception:
+            logger.exception("mediapipe landmarker close failed")
 
     if not ear_values:
         raise RuntimeError("no face detected in any frame")
@@ -168,10 +174,18 @@ def analyze_video(frames_dir: Optional[str], fps: int = DEFAULT_FPS) -> dict:
     total_8 = sum(emotion_counts_8.values()) or 1
     emotion_distribution_8 = {k: round(v / total_8, 4) for k, v in emotion_counts_8.items()}
 
+    ear_mean = sum(ear_values) / len(ear_values) if ear_values else 0.0
+    blink_duration_mean = (
+        sum(blink_durations) / len(blink_durations) if blink_durations else 0.0
+    )
+
     return {
         "perclos": round(float(perclos), 4),
         "blink_rate": round(float(blink_rate), 2),
+        "ear_mean": round(float(ear_mean), 4),
+        "blink_duration_mean": round(float(blink_duration_mean), 4),
         "emotion_distribution": emotion_distribution_5,
+        "emotion_distribution_8": emotion_distribution_8,
         "_aux": {
             "emotion_distribution_8": emotion_distribution_8,
             "emotion_counts_8": emotion_counts_8,

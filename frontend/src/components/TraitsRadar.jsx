@@ -64,7 +64,7 @@ export default function TraitsRadar({ traits }) {
         Heuristic radar
       </h3>
       <p className="text-xs text-[var(--muted)] mb-4">
-        Secondary 7-trait model (from heuristic.py). Shown alongside the 4 sub-score.
+        Secondary 7-trait model (from traits.py). Shown alongside the 4 sub-scores.
       </p>
       <div className="flex flex-col md:flex-row gap-6 items-center">
         <svg
