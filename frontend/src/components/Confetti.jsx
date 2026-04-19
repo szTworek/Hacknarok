@@ -57,4 +57,4 @@ export default function Confetti({ trigger = false, duration = 3000 }) {
   return null;
 }
 
-// Made with Bob
+ 
